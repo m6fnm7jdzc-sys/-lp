@@ -1,0 +1,44 @@
+/* v4 追加スタイル（style-v3.css の上に重ねる） */
+
+/* ④ ジレンマ */
+.dilemma{text-align:center;margin-bottom:36px;font-family:var(--jp);line-height:1.6}
+.dl-a{font-weight:900;font-size:24px;color:var(--ink);margin-bottom:10px}
+.dl-b{font-size:16px;font-weight:700;color:var(--muted)}
+.dl-b b{color:var(--ink);font-weight:900;background:linear-gradient(transparent 64%,var(--ac-soft) 64%)}
+.dilemma::after{content:"";display:block;width:1px;height:36px;background:#B5B5B1;margin:22px auto 0}
+
+/* ⑤ 新しい選択肢 */
+.intro-h span{font-size:15px;margin-bottom:4px}
+.intro-q{margin:18px 0 8px;font-family:var(--jp);font-weight:900;font-size:17px;line-height:1.6;color:var(--ink);background:var(--bg2);padding:14px 10px;position:relative}
+.intro-q::before{content:"";position:absolute;left:50%;top:-8px;margin-left:-8px;border:8px solid transparent;border-bottom-color:var(--bg2);border-top:0}
+.intro-tx.c{text-align:center;font-weight:700;color:var(--ink)}
+
+/* ⑥ 種目・重量・回数・フォーム */
+.semi-4{margin-top:20px;background:var(--ink);color:#fff;padding:20px 16px;text-align:center}
+.s4-h{font-size:12.5px;font-weight:700;letter-spacing:.08em;opacity:.8}
+.semi-4 ul{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:10px 0 14px}
+.semi-4 li{aspect-ratio:1;border-radius:50%;background:#fff;color:var(--ink);display:grid;place-items:center;font-family:var(--jp);font-weight:900;font-size:15px;border:2px solid var(--ac)}
+.s4-tx{font-size:13px;line-height:1.75}
+
+/* ⑦ 理由：キーワード行 */
+.rs-k{font-size:12px!important;font-weight:700;color:var(--ac-ink);letter-spacing:.04em;margin-bottom:2px;line-height:1.5!important}
+.rs p b{color:var(--ink);background:linear-gradient(transparent 62%,var(--ac-soft) 62%)}
+
+/* ⑧ 未来・価値 */
+.future-h{margin-bottom:6px}
+.future-lead{text-align:center;font-size:14px;margin-bottom:24px;opacity:.9}
+.future-val{margin-top:30px;text-align:center}
+.fu-q{font-family:var(--jp);font-weight:900;font-size:19px;line-height:1.5}
+.future-val ul{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:16px 0}
+.future-val li{border:1px solid rgba(255,255,255,.5);padding:12px 2px;font-size:11px;line-height:1.5}
+.future-val li b{font-family:var(--jp);font-size:14.5px;font-weight:900}
+.fu-s{font-size:13px;line-height:1.8;opacity:.9}
+
+/* ⑩ 料金 */
+.price-lead{text-align:center;font-size:13px;line-height:1.8;margin:-14px 0 24px;color:var(--text)}
+.price-msg{text-align:center;font-size:13.5px;line-height:1.8;margin-top:18px;padding:14px;background:var(--bg2)}
+.price-msg b{color:var(--ink)}
+
+/* ⑮ 最終CTA */
+.final-h{font-size:24px}
+.final-sub{font-size:13px;line-height:1.8;opacity:.9;margin:-6px 0 20px}

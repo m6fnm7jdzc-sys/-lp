@@ -1,0 +1,113 @@
+/* v6：FV刷新（参考デザイン準拠）／口コミスライダー／改行最適化 */
+
+/* ---------- 改行の最適化（どのスマホでも自然に） ---------- */
+h1,h2,h3,.sec-h,.f6-h,.semi-catch,.problem-ans,.intro-h,.future-h,.final-h,.fu-q,.dl-a,.dl-b,.cta-lead,.price-msg{word-break:keep-all;overflow-wrap:anywhere;line-break:strict;text-wrap:balance}
+p,li,dd,.a{line-break:strict;text-wrap:pretty}
+/* 狭い端末（iPhone SE 等）では、手動改行が窮屈にならないよう文字サイズを縮める */
+@media (max-width:360px){
+  .sec{padding-left:18px;padding-right:18px}
+  .sec-h{font-size:23px}
+  .f6-h{font-size:36px!important}
+  .problem .sec-h,#price .sec-h{font-size:21px}
+  .semi-catch{font-size:21px}
+  .worry li{font-size:14px;padding-left:46px}
+  .camp-card .now{font-size:30px}
+}
+.sec-h{margin-top:0}
+
+/* ================= FV ================= */
+.fv6{position:relative;background:#fff;overflow:hidden}
+.f6-bg{position:absolute;inset:0 0 auto 0;height:min(760px,170vw)}
+.f6-bg img{height:100%;object-fit:cover;object-position:62% 30%}
+.f6-bg::after{content:"";position:absolute;inset:0;
+  background:
+   linear-gradient(180deg,rgba(255,255,255,.92) 0%,rgba(255,255,255,.75) 22%,rgba(255,255,255,.08) 44%,rgba(255,255,255,0) 58%,rgba(255,255,255,.85) 80%,#fff 92%),
+   linear-gradient(90deg,rgba(255,255,255,.55) 0%,rgba(255,255,255,0) 55%)}
+.f6-top{position:relative;display:flex;justify-content:flex-end;align-items:center;gap:12px;padding:14px 16px 0}
+.f6-open{display:flex;flex-direction:column;align-items:flex-end;line-height:1.25;font-family:var(--en);letter-spacing:.18em;font-size:11px;color:var(--ink)}
+.f6-open b{font-weight:600;font-size:13px}
+.f6-place{display:flex;align-items:center;gap:4px;padding-left:12px;border-left:1px solid #9a9a96;font-weight:700;font-size:15px;color:var(--ink);line-height:1.2;flex-wrap:wrap;max-width:9.5em}
+.f6-place i{width:11px;height:11px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);border:2.5px solid var(--ink);flex:none}
+.f6-place small{font-size:11.5px;font-weight:700;color:var(--ac-ink);width:100%;padding-left:15px}
+
+.f6-copy{position:relative;padding:18px 20px 0}
+.f6-hook{display:inline-block;font-family:var(--jp);font-weight:700;font-size:14.5px;color:var(--ink);padding-bottom:5px;background:linear-gradient(90deg,var(--ac),color-mix(in oklch,var(--ac) 30%,transparent)) left bottom/100% 2px no-repeat}
+.f6-h{font-family:var(--jp);font-weight:900;color:var(--ink);font-size:clamp(36px,10.6vw,48px);line-height:1.22;letter-spacing:.01em;margin-top:10px;text-shadow:0 2px 14px rgba(255,255,255,.8)}
+.f6-h em{color:var(--ac);display:inline-block;font-size:1.04em}
+.f6-ben{font-family:var(--jp);font-weight:700;font-size:16px;line-height:1.6;color:var(--ink);margin-top:12px;text-shadow:0 1px 10px rgba(255,255,255,.9)}
+
+.f6-bottom{position:relative;margin-top:min(300px,62vw);padding:0 18px 30px}
+.f6-trust{font-family:var(--jp);font-size:14px;font-weight:700;line-height:1.6;color:var(--ink);text-shadow:0 1px 10px #fff}
+.f6-trust b{font-size:16.5px;font-weight:900}
+.f6-feat{display:grid;grid-template-columns:1fr 1.25fr 1fr;margin-top:16px;padding:10px 0;border-bottom:1px solid #cfcfcb}
+.f6-feat li{display:flex;align-items:center;justify-content:center;gap:6px;font-family:var(--jp);font-weight:700;font-size:13.5px;color:var(--ink);white-space:nowrap}
+.f6-feat li+li{border-left:1px solid #cfcfcb}
+.f6-feat i{width:20px;height:20px;flex:none;border:2px solid var(--ac-ink);border-radius:5px;position:relative}
+.ic-people{border-radius:50%!important;width:16px!important;height:16px!important}
+.ic-menu::after{content:"";position:absolute;left:3px;right:3px;top:4px;height:6px;border-top:2px solid var(--ac-ink);border-bottom:2px solid var(--ac-ink)}
+.ic-coach{border-radius:50% 50% 4px 4px!important}
+.f6-safe{display:flex;align-items:center;gap:10px;justify-content:center;font-size:12.5px;font-weight:700;color:var(--ink);margin:8px 0 14px}
+.f6-safe::before,.f6-safe::after{content:"";flex:1;height:1px;background:#cfcfcb}
+.nw{white-space:nowrap;display:inline-block}
+.camp-h{font-size:clamp(22px,7vw,28px)}
+.rs h3{font-size:clamp(17px,4.9vw,19.5px)}
+.problem .sec-h{font-size:clamp(19px,5.8vw,23px)}
+.intro-h{font-size:clamp(23px,7vw,28px)}
+.f6-price{display:flex;align-items:center;gap:8px}
+.f6-p-tag{flex:none;background:var(--ac-ink);color:#fff;font-family:var(--jp);font-weight:900;font-size:12px;line-height:1.4;padding:7px 12px 7px 10px;clip-path:polygon(0 0,100% 0,92% 100%,0 100%);transform:skewX(-6deg)}
+.f6-p-main{display:flex;align-items:baseline;flex-wrap:wrap;min-width:0;line-height:1;color:var(--ink);white-space:nowrap}
+.f6-p-main small{font-family:var(--jp);font-weight:700;font-size:12px;margin-right:2px;width:100%;margin-bottom:2px}
+.f6-p-main b{font-family:var(--en);font-weight:700;font-style:italic;font-size:clamp(42px,13vw,58px);color:var(--ac-ink);letter-spacing:-.02em;background:linear-gradient(transparent 82%,var(--ac-soft) 82%)}
+.f6-p-main span{font-family:var(--jp);font-weight:900;font-size:22px;color:var(--ac-ink);margin-left:2px}
+.f6-p-main i{font-style:normal;font-size:10.5px;margin-left:2px}
+.f6-p-note{font-size:11px;color:var(--muted);text-align:right;margin:4px 0 16px}
+.btn-g{background:linear-gradient(180deg,oklch(0.5 0.12 155),oklch(0.38 0.1 155));box-shadow:0 5px 0 oklch(0.3 0.08 155)}
+.btn-g .ico{color:oklch(0.42 0.11 155)}
+
+/* ================= キャンペーン 3枚 ================= */
+.camp-cards{grid-template-columns:repeat(3,1fr);gap:6px}
+.camp-card{padding:16px 4px 14px}
+.camp-card h3{font-size:12.5px;padding:1px 10px;white-space:nowrap}
+.camp-card .now{font-size:32px}
+.camp-card .cond{font-size:10px;line-height:1.4}
+
+/* ================= 口コミスライダー ================= */
+.rev-head{display:flex;justify-content:space-between;align-items:center;gap:10px;background:#fff;padding:14px 16px;border-radius:6px}
+.rev-g{display:flex;align-items:center;gap:10px;line-height:1.35}
+.g-logo{width:34px;height:34px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;font-family:var(--en);font-weight:700;font-size:18px;color:#4285F4;flex:none}
+.rev-g b{font-size:14px;color:var(--ink)}
+.rev-g small{display:block;font-size:10px;color:var(--muted)}
+.rev-score{text-align:right;line-height:1.2}
+.rev-score b{font-family:var(--en);font-size:28px;color:var(--ink)}
+.rev-score small{display:block;font-size:10px;color:var(--muted)}
+.stars{color:#F4B400;letter-spacing:1px;font-size:13px}
+.rev-track{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;margin:14px -22px 0;padding:4px 22px 10px;scrollbar-width:none}
+.rev-track::-webkit-scrollbar{display:none}
+.rv-card{flex:0 0 82%;scroll-snap-align:center;background:#fff;border-radius:8px;padding:18px 18px 20px;box-shadow:0 4px 16px rgba(0,0,0,.06)}
+.rv-top{display:flex;align-items:center;gap:10px;line-height:1.3}
+.av{width:36px;height:36px;border-radius:50%;background:var(--ac);color:#fff;display:grid;place-items:center;font-weight:700;font-family:var(--en)}
+.rv-top b{font-size:13.5px;color:var(--ink)}
+.rv-top small{display:block;font-size:10.5px;color:var(--muted)}
+.rv-card .stars{margin:8px 0 4px}
+.rv-tx{font-size:13.5px;line-height:1.8}
+.rev-nav{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:6px}
+.rev-btn{width:38px;height:38px;border-radius:50%;border:1.5px solid var(--ink);background:#fff;position:relative;cursor:pointer}
+.rev-btn::after{content:"";position:absolute;left:50%;top:50%;width:8px;height:8px;border-left:2px solid var(--ink);border-bottom:2px solid var(--ink);transform:translate(-30%,-50%) rotate(45deg)}
+.rev-btn.nx::after{transform:translate(-70%,-50%) rotate(-135deg)}
+.rev-dots{display:flex;gap:6px}
+.rev-dots i{width:7px;height:7px;border-radius:50%;background:#cfcfcb;transition:.2s}
+.rev-dots i.on{background:var(--ac);width:18px;border-radius:4px}
+.rev-more{margin-top:16px}
+
+/* ================= 流れ・トレーナー ================= */
+.flow-ph{aspect-ratio:16/10;overflow:hidden;border-radius:4px;margin:6px 0 12px}
+.flow-ph img{height:100%;object-fit:cover;object-position:50% 40%}
+.tr-ph img.nog{object-position:50% 20%}
+.intro-photo img{object-position:50% 35%}
+
+/* ================= FV（画像版） ================= */
+.fv-img{position:relative;background:#fff}
+.fv-img img{width:100%;height:auto;display:block}
+.fv-hit{position:absolute;left:5.5%;right:5.5%;top:89.2%;height:7.6%;border-radius:999px;-webkit-tap-highlight-color:transparent}
+.fv-hit:active{background:rgba(255,255,255,.15)}
+.vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}

@@ -196,7 +196,7 @@ section.price{min-height:100svh;justify-content:space-between;padding:calc(var(-
 /* =========================================================
    05 先行登録キャンペーン（元デザイン準拠）
    ========================================================= */
-.cp{min-height:100svh;justify-content:center;padding-bottom:calc(var(--u)*3);background:linear-gradient(160deg,#F1F8EE 0%,#fff 45%,#EEF7EA 100%)}
+.cp{min-height:0;justify-content:flex-start;padding:calc(var(--u)*2) calc(var(--u)*5.5);background:linear-gradient(160deg,#F1F8EE 0%,#fff 45%,#EEF7EA 100%)}
 .cp-date{font-weight:900;color:var(--g7);font-size:calc(var(--u)*4.6);letter-spacing:.04em;margin-top:calc(var(--u)*4)}
 .cp-tag{display:inline-block;align-self:center;margin-top:calc(var(--u)*2.2);background:var(--lime);color:var(--g9);font-weight:900;font-size:calc(var(--u)*4.8);letter-spacing:.12em;padding:calc(var(--u)*.6) calc(var(--u)*7);clip-path:polygon(calc(var(--u)*2.4) 0,100% 0,calc(100% - calc(var(--u)*2.4)) 100%,0 100%)}
 .cp-amt{display:flex;align-items:center;justify-content:center;gap:calc(var(--u)*1.4);margin-top:calc(var(--u)*2.4);color:var(--g9);white-space:nowrap}
@@ -332,6 +332,7 @@ section.price{min-height:100svh;justify-content:space-between;padding:calc(var(-
   .acc-dl dd{font-size:max(12px,calc(var(--u)*3.2));padding-top:calc(var(--uw)*1.5);padding-bottom:calc(var(--uw)*1.5)}
   .map{height:calc(var(--uw)*28)}
   .acc .btn{font-size:max(12px,calc(var(--u)*3.2));min-height:52px;margin-top:calc(var(--uw)*2)}
+
 }
 
 </style>
@@ -471,7 +472,7 @@ document.addEventListener("click", function (e) {
       <img src="p4-plank.jpg" alt="トレーナーと並んで笑顔でプランクをする女性" width="1203" height="955" loading="lazy">
       <p class="how-catch"><b>3</b>人いても、<br>メニューは<b>3</b>人分。</p>
     </div>
-    <p class="how-txt">最大3名の少人数制だからこそ、<b>通いやすい価格</b>で、<br>一人ひとりに合ったトレーニング指導を受けられます。</p>
+    <p class="how-txt" style="font-size:12px">最大3名の少人数制だからこそ、<b>通いやすい価格</b>で、<br>一人ひとりに合ったトレーニング指導を受けられます。</p>
   </section>
 
   <!-- ===== SECTION 03 XISの3つの特徴 ===== -->
@@ -485,21 +486,21 @@ document.addEventListener("click", function (e) {
         <div class="fc-ph"><img src="p2-ball.jpg" alt="トレーナーがフォームを確認しながら指導する様子" width="949" height="1210" loading="lazy" style="object-position:40% 18%"></div>
         <div>
           <div class="fc-n"><span>01</span><h3>毎回プロのトレーナーが指導</h3></div>
-          <p>何を、何kg、何回やればいいのか。<br>もう一人で悩む必要はありません。</p>
+          <p style="font-size:13px">何を、何kg、何回やればいいのか。<br>もう一人で悩む必要はありません。</p>
         </div>
       </article>
       <article class="fc">
         <div class="fc-ph"><img src="p3-fist.jpg" alt="トレーニング後にトレーナーとグータッチする女性" width="931" height="1234" loading="lazy" style="object-position:62% 24%"></div>
         <div>
           <div class="fc-n"><span>02</span><h3>あなたに合ったトレーニング</h3></div>
-          <p>体力や目的に合わせた個別メニュー。<br>運動初心者でも安心して始められます。</p>
+          <p style="font-size:12px">体力や目的に合わせた個別メニュー。<br>運動初心者でも安心して始められます。</p>
         </div>
       </article>
       <article class="fc">
         <div class="fc-ph price"><small>1回あたり</small><b>3,900<span>円</span></b><em>※月6回プランの場合</em></div>
         <div>
           <div class="fc-n"><span>03</span><h3>無理なく続けられる価格</h3></div>
-          <p>1回あたり3,900円。通いやすい価格で、<br>プロの指導を受けられます。</p>
+          <p style="font-size:13px">1回あたり3,900円。通いやすい価格で、<br>プロの指導を受けられます。</p>
         </div>
       </article>
     </div>
@@ -607,6 +608,262 @@ document.addEventListener("click", function (e) {
   onScroll();
 })();
 
+</script>
+<style id="xis-editor-style">
+#xis-editor-toggle,#xis-editor-panel{font:14px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:normal}
+#xis-editor-toggle{position:fixed;right:12px;top:max(12px,env(safe-area-inset-top));z-index:10001;border:0;border-radius:999px;background:#17532F;color:#fff;padding:11px 16px;font-weight:700;box-shadow:0 3px 14px #0004}
+#xis-editor-panel{display:none;position:fixed;z-index:10000;left:50%;bottom:max(12px,env(safe-area-inset-bottom));transform:translateX(-50%);width:min(460px,calc(100vw - 24px));max-height:min(54vh,420px);overflow:auto;padding:14px;border:1px solid #d5e4d3;border-radius:16px;background:#fff;color:#222;box-shadow:0 8px 32px #0004}
+body.xis-editor-open #xis-editor-panel{display:block}
+body.xis-editor-open.xis-editor-panel-hidden #xis-editor-panel{display:none}
+#xis-editor-panel *{box-sizing:border-box}
+.xis-editor-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px}
+.xis-editor-head strong{font-size:16px}
+.xis-editor-head button,.xis-editor-actions button{border:0;border-radius:8px;padding:8px 11px;background:#17532F;color:#fff;font-weight:700}
+.xis-editor-help{font-size:12px;color:#555;margin:0 0 10px}
+.xis-editor-status{font-size:12px;font-weight:700;color:#17532F;margin:0 0 10px;overflow-wrap:anywhere}
+.xis-editor-control{display:grid;grid-template-columns:92px 1fr 54px;align-items:center;gap:8px;margin:8px 0;font-size:12px}
+.xis-editor-control input[type="range"]{width:100%;accent-color:#17532F}
+.xis-editor-control output{text-align:right;font-variant-numeric:tabular-nums}
+.xis-editor-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.xis-editor-actions .secondary{background:#edf6ea;color:#17532F}
+.xis-editor-separator{height:1px;background:#e4e4e2;margin:10px 0}
+.xis-editor-selected{outline:2px solid #06C755!important;outline-offset:2px;cursor:move}
+body.xis-editor-open .fixed-cta{display:none}
+body.xis-editor-open .how-ph::before,body.xis-editor-open .how-ph::after{pointer-events:none}
+@media (max-width:480px){
+  #xis-editor-panel{max-height:48vh;padding:12px}
+  .xis-editor-control{grid-template-columns:78px 1fr 46px;gap:6px}
+}
+</style>
+<script id="xis-editor-script">
+(function visualEditor() {
+  if (location.protocol !== "file:" && new URLSearchParams(location.search).get("edit") !== "1") return;
+
+  var selected = null;
+  var dragging = null;
+  var toggle = document.createElement("button");
+  toggle.id = "xis-editor-toggle";
+  toggle.type = "button";
+  toggle.textContent = "編集する";
+
+  var panel = document.createElement("section");
+  panel.id = "xis-editor-panel";
+  panel.setAttribute("aria-label", "ページ編集ツール");
+  panel.innerHTML =
+    '<div class="xis-editor-head"><strong>ページを編集</strong><button type="button" id="xis-editor-close">閉じる</button></div>' +
+    '<p class="xis-editor-help">文字・画像を選んでドラッグ移動。隠れている箇所は上のボタンでツールを隠して選択し、文字は「文字を直接編集」から入力してください（Enterで改行）。</p>' +
+    '<p class="xis-editor-status" id="xis-editor-status">編集する文字または画像を選んでください。</p>' +
+    '<div id="xis-editor-text-controls" hidden>' +
+      '<label class="xis-editor-control">文字サイズ<input id="xis-editor-font" type="range" min="10" max="64" step="1"><output id="xis-editor-font-value"></output></label>' +
+      '<label class="xis-editor-control">行間<input id="xis-editor-line" type="range" min="0.8" max="2.4" step="0.05"><output id="xis-editor-line-value"></output></label>' +
+    '</div>' +
+    '<div id="xis-editor-image-controls" hidden>' +
+      '<label class="xis-editor-control">画像サイズ<input id="xis-editor-scale" type="range" min="50" max="200" step="1"><output id="xis-editor-scale-value"></output></label>' +
+    '</div>' +
+    '<div id="xis-editor-position-controls" hidden>' +
+      '<label class="xis-editor-control">左右位置<input id="xis-editor-x" type="range" min="-100" max="100" step="1"><output id="xis-editor-x-value"></output></label>' +
+      '<label class="xis-editor-control">上下位置<input id="xis-editor-y" type="range" min="-100" max="100" step="1"><output id="xis-editor-y-value"></output></label>' +
+    '</div>' +
+    '<div class="xis-editor-separator"></div>' +
+    '<div class="xis-editor-actions"><button type="button" id="xis-editor-text" class="secondary">文字を直接編集</button><button type="button" id="xis-editor-copy" class="secondary">HTMLをコピー</button><button type="button" id="xis-editor-export">HTMLを書き出す</button></div>';
+
+  document.body.appendChild(toggle);
+  document.body.appendChild(panel);
+
+  var status = document.getElementById("xis-editor-status");
+  var textControls = document.getElementById("xis-editor-text-controls");
+  var imageControls = document.getElementById("xis-editor-image-controls");
+  var positionControls = document.getElementById("xis-editor-position-controls");
+  var fontControl = document.getElementById("xis-editor-font");
+  var lineControl = document.getElementById("xis-editor-line");
+  var scaleControl = document.getElementById("xis-editor-scale");
+  var xControl = document.getElementById("xis-editor-x");
+  var yControl = document.getElementById("xis-editor-y");
+
+  function isImage(el) { return el && el.tagName === "IMG"; }
+  function currentNumber(el, key, fallback) {
+    var value = parseFloat(el.getAttribute("data-xis-" + key));
+    return isFinite(value) ? value : fallback;
+  }
+  function applyTransform(el) {
+    var x = currentNumber(el, "x", 0);
+    var y = currentNumber(el, "y", 0);
+    var scale = currentNumber(el, "scale", 100) / 100;
+    el.style.transform = "translate(" + x + "%, " + y + "%) scale(" + scale + ")";
+  }
+  function selectElement(el) {
+    if (selected) selected.classList.remove("xis-editor-selected");
+    selected = el;
+    selected.classList.add("xis-editor-selected");
+    var bounds = el.getBoundingClientRect();
+    if (bounds.top > window.innerHeight / 2) {
+      panel.style.top = "56px";
+      panel.style.bottom = "auto";
+    } else {
+      panel.style.top = "auto";
+      panel.style.bottom = "max(12px,env(safe-area-inset-bottom))";
+    }
+    var img = isImage(selected);
+    textControls.hidden = img;
+    imageControls.hidden = !img;
+    positionControls.hidden = false;
+    status.textContent = (img ? "画像" : "文字") + "を選択中 — ドラッグで移動できます。";
+
+    if (!img) {
+      var style = window.getComputedStyle(selected);
+      var fontSize = Math.round(parseFloat(style.fontSize) || 16);
+      var lineHeight = parseFloat(style.lineHeight) / (parseFloat(style.fontSize) || 16);
+      fontControl.value = Math.max(10, Math.min(64, fontSize));
+      lineControl.value = Math.max(0.8, Math.min(2.4, isFinite(lineHeight) ? lineHeight : 1.5));
+      document.getElementById("xis-editor-font-value").textContent = fontControl.value + "px";
+      document.getElementById("xis-editor-line-value").textContent = Number(lineControl.value).toFixed(2);
+    } else {
+      scaleControl.value = currentNumber(selected, "scale", 100);
+      document.getElementById("xis-editor-scale-value").textContent = scaleControl.value + "%";
+    }
+
+    xControl.value = currentNumber(selected, "x", 0);
+    yControl.value = currentNumber(selected, "y", 0);
+    document.getElementById("xis-editor-x-value").textContent = xControl.value + "%";
+    document.getElementById("xis-editor-y-value").textContent = yControl.value + "%";
+  }
+  function setPosition(axis, value) {
+    if (!selected) return;
+    selected.setAttribute("data-xis-" + axis, value);
+    applyTransform(selected);
+    document.getElementById("xis-editor-" + axis + "-value").textContent = value + "%";
+  }
+  function makeExportHtml() {
+    var copy = document.documentElement.cloneNode(true);
+    copy.querySelectorAll("#xis-editor-toggle,#xis-editor-panel,#xis-editor-style,#xis-editor-script").forEach(function (el) { el.remove(); });
+    copy.querySelector("body").classList.remove("xis-editor-open", "xis-editor-panel-hidden");
+    copy.querySelectorAll(".xis-editor-selected").forEach(function (el) { el.classList.remove("xis-editor-selected"); });
+    copy.querySelectorAll("[contenteditable]").forEach(function (el) { el.removeAttribute("contenteditable"); });
+    copy.querySelectorAll("[data-xis-x],[data-xis-y],[data-xis-scale]").forEach(function (el) {
+      el.removeAttribute("data-xis-x");
+      el.removeAttribute("data-xis-y");
+      el.removeAttribute("data-xis-scale");
+    });
+    return "<!DOCTYPE html>\n" + copy.outerHTML;
+  }
+
+  toggle.addEventListener("click", function () {
+    if (!document.body.classList.contains("xis-editor-open")) {
+      document.body.classList.add("xis-editor-open");
+      document.body.classList.remove("xis-editor-panel-hidden");
+    } else {
+      document.body.classList.toggle("xis-editor-panel-hidden");
+    }
+    toggle.textContent = document.body.classList.contains("xis-editor-panel-hidden") ? "編集ツールを表示" : "編集ツールを隠す";
+  });
+  document.getElementById("xis-editor-close").addEventListener("click", function () {
+    document.body.classList.remove("xis-editor-open");
+    document.body.classList.remove("xis-editor-panel-hidden");
+    toggle.textContent = "編集する";
+  });
+
+  document.addEventListener("click", function (event) {
+    if (document.body.classList.contains("xis-editor-open") && event.target.closest(".lp a")) event.preventDefault();
+  }, true);
+  document.addEventListener("pointerdown", function (event) {
+    if (!document.body.classList.contains("xis-editor-open") || event.target.closest("#xis-editor-panel,#xis-editor-toggle")) return;
+    var target = event.target;
+    if (target.closest("button,iframe") || (target.closest("a") && !target.closest(".btn")) || !target.closest(".lp")) return;
+    var el = target.closest("img") || target.closest("h1,h2,h3,p,th,td,li,dt,dd,small,.btn");
+    if (!el) return;
+    selectElement(el);
+    if (event.button !== 0 || el.getAttribute("contenteditable") === "true") return;
+    var rect = el.getBoundingClientRect();
+    dragging = {
+      el: el, startX: event.clientX, startY: event.clientY,
+      x: currentNumber(el, "x", 0), y: currentNumber(el, "y", 0),
+      width: Math.max(rect.width, 1), height: Math.max(rect.height, 1)
+    };
+    event.preventDefault();
+  });
+  document.addEventListener("pointermove", function (event) {
+    if (!dragging) return;
+    var x = Math.max(-100, Math.min(100, Math.round(dragging.x + (event.clientX - dragging.startX) / dragging.width * 100)));
+    var y = Math.max(-100, Math.min(100, Math.round(dragging.y + (event.clientY - dragging.startY) / dragging.height * 100)));
+    dragging.el.setAttribute("data-xis-x", x);
+    dragging.el.setAttribute("data-xis-y", y);
+    applyTransform(dragging.el);
+    xControl.value = x; yControl.value = y;
+    document.getElementById("xis-editor-x-value").textContent = x + "%";
+    document.getElementById("xis-editor-y-value").textContent = y + "%";
+  });
+  document.addEventListener("pointerup", function () { dragging = null; });
+
+  fontControl.addEventListener("input", function () {
+    if (!selected || isImage(selected)) return;
+    selected.style.fontSize = fontControl.value + "px";
+    document.getElementById("xis-editor-font-value").textContent = fontControl.value + "px";
+  });
+  lineControl.addEventListener("input", function () {
+    if (!selected || isImage(selected)) return;
+    selected.style.lineHeight = lineControl.value;
+    document.getElementById("xis-editor-line-value").textContent = Number(lineControl.value).toFixed(2);
+  });
+  scaleControl.addEventListener("input", function () {
+    if (!selected || !isImage(selected)) return;
+    selected.setAttribute("data-xis-scale", scaleControl.value);
+    applyTransform(selected);
+    document.getElementById("xis-editor-scale-value").textContent = scaleControl.value + "%";
+  });
+  xControl.addEventListener("input", function () { setPosition("x", xControl.value); });
+  yControl.addEventListener("input", function () { setPosition("y", yControl.value); });
+
+  document.getElementById("xis-editor-text").addEventListener("click", function () {
+    if (!selected || isImage(selected)) {
+      status.textContent = "先に編集したい文字を選んでください。";
+      return;
+    }
+    selected.setAttribute("contenteditable", "true");
+    selected.focus();
+    status.textContent = "文字を直接入力できます。改行はEnterキーです。入力後は「編集したHTMLを書き出す」を押してください。";
+  });
+  document.addEventListener("keydown", function (event) {
+    var editable = event.target.closest && event.target.closest('[contenteditable="true"]');
+    if (event.key !== "Enter" || !editable) return;
+    event.preventDefault();
+    var selection = window.getSelection();
+    if (!selection || !selection.rangeCount) return;
+    var range = selection.getRangeAt(0);
+    if (!editable.contains(range.commonAncestorContainer)) return;
+    range.deleteContents();
+    var br = document.createElement("br");
+    range.insertNode(br);
+    range.setStartAfter(br);
+    range.collapse(true);
+    selection.removeAllRanges();
+    selection.addRange(range);
+  });
+
+  document.getElementById("xis-editor-copy").addEventListener("click", function () {
+    if (!navigator.clipboard || !navigator.clipboard.writeText) {
+      status.textContent = "このブラウザではコピーできません。HTMLを書き出してください。";
+      return;
+    }
+    navigator.clipboard.writeText(makeExportHtml()).then(function () {
+      status.textContent = "編集したHTMLをコピーしました。HTMLファイルに貼り付けて保存してください。";
+    }, function (error) {
+      status.textContent = "HTMLのコピーに失敗しました: " + error.message;
+    });
+  });
+  document.getElementById("xis-editor-export").addEventListener("click", function () {
+    var html = makeExportHtml();
+    var blob = new Blob([html], { type: "text/html;charset=utf-8" });
+    var url = URL.createObjectURL(blob);
+    var link = document.createElement("a");
+    link.href = url;
+    link.download = "semi-personal-edited.html";
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+    status.textContent = "HTMLの書き出しを開始しました。ブラウザのダウンロード一覧を確認してください。";
+  });
+})();
 </script>
 </body>
 </html>

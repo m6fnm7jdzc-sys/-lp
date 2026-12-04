@@ -335,6 +335,19 @@ section.price{min-height:100svh;justify-content:space-between;padding:calc(var(-
 
 }
 
+@media (max-width:767px) and (orientation:portrait) and (max-height:640px){
+  .acc{padding-top:0}
+  .acc-name{margin-top:calc(var(--uw)*1.5)}
+  .acc-open{margin-top:calc(var(--uw)*1)}
+  .acc-dl{margin-top:calc(var(--uw)*1.5)}
+  .acc-dl dt,.acc-dl dd{padding-top:calc(var(--uw)*1.2);padding-bottom:calc(var(--uw)*1.2)}
+  .map{margin-top:calc(var(--uw)*1);height:calc(var(--uw)*40)}
+}
+
+@media (max-width:767px) and (orientation:portrait) and (max-height:580px){
+  .acc .btn{display:none}
+}
+
 </style>
 <!-- 計測：LINEクリック＝CompleteRegistration（IDは js/tracking-teaser.js で設定） -->
 <script>

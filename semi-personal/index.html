@@ -121,7 +121,8 @@ em{font-style:normal}
 /* =========================================================
    02 新しいジムの仕組み
    ========================================================= */
-.how{--h:285}
+.how{--h:285;min-height:0;justify-content:flex-start}
+.sl.how.with-bar{--pb:calc(var(--bar) - var(--u)*7)}
 /* 02〜04は読みやすさ優先：画面幅基準で大きく表示（多少スクロールしてもOK） */
 /* JS(fit)が各セクションを「画面にぴったり収まる最大サイズ」に自動調整。下はJS無効時の保険 */
 .sl.measuring{min-height:0!important;justify-content:flex-start}
@@ -141,7 +142,7 @@ em{font-style:normal}
 .cmp td.x{background:var(--g1);color:var(--g5);font-size:calc(var(--u)*7.4);line-height:1}
 .cmp tbody tr:last-child td.x{border-radius:0 0 calc(var(--u)*3) calc(var(--u)*3)}
 .cmp-note{font-size:calc(var(--u)*3);color:var(--muted);margin-top:calc(var(--u)*1.8);text-align:left}
-.how-ph{position:relative;margin:calc(var(--u)*5) calc(var(--u)*-5.5) 0;height:calc(var(--u)*30);overflow:hidden}
+.how-ph{flex:0 0 auto;position:relative;margin:calc(var(--u)*5) calc(var(--u)*-5.5) 0;height:calc(var(--u)*42);overflow:hidden}
 .how-ph img{width:100%;height:100%;object-fit:cover;object-position:50% 28%}
 .how-ph::before{content:"";position:absolute;inset:0 0 auto;height:22%;background:linear-gradient(#fff,rgba(255,255,255,0));z-index:1}
 .how-ph::after{content:"";position:absolute;inset:auto 0 0;height:60%;background:linear-gradient(rgba(15,74,39,0),rgba(15,74,39,.82));}
@@ -153,7 +154,7 @@ em{font-style:normal}
 /* =========================================================
    03 XISの3つの特徴
    ========================================================= */
-.feat{--h:260}.feat .h2{font-size:calc(var(--u)*7.2);line-height:1.35}
+.feat{--h:260;padding-top:calc(var(--u)*3)}.feat .h2{font-size:calc(var(--u)*7.2);line-height:1.35}
 .rizap{display:inline-block;align-self:center;background:linear-gradient(90deg,#17532F,#2E8B57);color:#fff;font-weight:900;font-size:calc(var(--u)*4.4);letter-spacing:.06em;padding:calc(var(--u)*1.2) calc(var(--u)*6);clip-path:polygon(calc(var(--u)*2.4) 0,100% 0,calc(100% - calc(var(--u)*2.4)) 100%,0 100%);margin-bottom:calc(var(--u)*4)}
 .rizap b{color:var(--lime)}
 .fc-list{display:grid;gap:calc(var(--u)*3.2);margin-top:calc(var(--u)*5);text-align:left}
@@ -205,7 +206,7 @@ em{font-style:normal}
 /* =========================================================
    05 先行登録キャンペーン（元デザイン準拠）
    ========================================================= */
-.cp{--h:186;background:linear-gradient(160deg,#F1F8EE 0%,#fff 45%,#EEF7EA 100%)}
+.cp{--h:186;min-height:0;justify-content:flex-start;padding-bottom:calc(var(--u)*3);background:linear-gradient(160deg,#F1F8EE 0%,#fff 45%,#EEF7EA 100%)}
 .cp-date{font-weight:900;color:var(--g7);font-size:calc(var(--u)*4.6);letter-spacing:.04em;margin-top:calc(var(--u)*4)}
 .cp-tag{display:inline-block;align-self:center;margin-top:calc(var(--u)*2.2);background:var(--lime);color:var(--g9);font-weight:900;font-size:calc(var(--u)*4.8);letter-spacing:.12em;padding:calc(var(--u)*.6) calc(var(--u)*7);clip-path:polygon(calc(var(--u)*2.4) 0,100% 0,calc(100% - calc(var(--u)*2.4)) 100%,0 100%)}
 .cp-amt{display:flex;align-items:center;justify-content:center;gap:calc(var(--u)*1.4);margin-top:calc(var(--u)*2.4);color:var(--g9);white-space:nowrap}
@@ -225,6 +226,7 @@ em{font-style:normal}
 .merit li span{display:grid;place-items:center;width:calc(var(--u)*12);height:calc(var(--u)*12);margin:0 auto calc(var(--u)*2.2);border-radius:50%;background:var(--g1);color:var(--g9);font-family:var(--en);font-style:italic;font-weight:800;font-size:calc(var(--u)*5)}
 .merit li em{background:linear-gradient(transparent 60%,var(--lime-soft) 60%)}
 .cp-ok{font-weight:700;font-size:calc(var(--u)*3.5);line-height:1.65;margin:calc(var(--u)*4.4) 0 calc(var(--u)*3.6);color:#333}
+.cp .btn{font-size:calc(var(--u)*3.8);letter-spacing:.02em;gap:calc(var(--u)*1.8);white-space:nowrap;padding-left:calc(var(--u)*2);padding-right:calc(var(--u)*10)}
 
 /* =========================================================
    06 店舗・アクセス
@@ -244,6 +246,7 @@ em{font-style:normal}
 .acc-dl dd b{color:var(--g9)}
 .map{margin-top:calc(var(--u)*3.4);height:calc(var(--u)*40);border-radius:calc(var(--u)*2.6);overflow:hidden;background:#E8E8E4}
 .map iframe{width:100%;height:100%;border:0;display:block}
+.acc{padding-top:calc(var(--u)*4)}
 .acc .btn{margin-top:calc(var(--u)*5)}
 
 /* ---------- フッター ---------- */

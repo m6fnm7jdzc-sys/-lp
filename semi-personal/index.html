@@ -135,10 +135,11 @@ em{font-style:normal}
 .how-ph{flex:1 0 auto;position:relative;margin:calc(var(--u)*3) calc(var(--u)*-5.5) 0;height:calc(var(--u)*42);min-height:calc(var(--uw)*55);overflow:hidden;background:var(--g0)}
 .how-ph img{width:100%;height:100%;object-fit:cover;object-position:60% 28%}
 .how-ph::before{content:"";position:absolute;inset:0 0 auto;height:22%;background:linear-gradient(#fff,rgba(255,255,255,0));z-index:1}
-.how-catch{position:absolute;left:calc(var(--u)*6);bottom:calc(var(--u)*4);z-index:2;text-align:left;color:#fff;font-weight:900;font-style:italic;font-size:calc(var(--u)*8);line-height:1.3;letter-spacing:.04em;text-shadow:0 0 calc(var(--u)*2.6) rgba(15,74,39,.85);padding-bottom:calc(var(--u)*1.6);background:linear-gradient(90deg,rgba(124,196,72,0),#7CC448 15%,#C6E86E 70%,rgba(198,232,110,0)) left bottom/100% 3px no-repeat}
+.how-copy{position:absolute;left:calc(var(--uw)*3);right:calc(var(--uw)*3);bottom:calc(var(--uw)*3);z-index:2;padding:calc(var(--uw)*2.5);border:1px solid rgba(255,255,255,.2);border-radius:calc(var(--uw)*3);background:rgba(0,0,0,.58);text-align:left}
+.how-catch{position:static;text-align:left;color:#fff;font-weight:900;font-style:italic;font-size:clamp(22px,calc(var(--uw)*7),32px);line-height:1.2;letter-spacing:.04em;text-shadow:0 1px 4px rgba(0,0,0,.6);padding-bottom:calc(var(--uw)*1.4);background:linear-gradient(90deg,rgba(124,196,72,0),#7CC448 15%,#C6E86E 70%,rgba(198,232,110,0)) left bottom/100% 3px no-repeat}
 .how-catch b{font-family:var(--en);font-weight:800;color:var(--lime);font-size:1.25em;margin:0 .04em}
-.how-txt{font-weight:700;font-size:calc(var(--u)*4.2);line-height:1.8;color:var(--text);margin-top:calc(var(--u)*2.2);letter-spacing:.05em}
-.how-txt b{color:var(--g9);background:linear-gradient(transparent 62%,var(--lime-soft) 62%)}
+.how-txt{font-weight:700;font-size:clamp(12px,calc(var(--uw)*3.1),14px);line-height:1.5;color:#fff;margin-top:calc(var(--uw)*1.4);letter-spacing:.02em;text-shadow:0 1px 3px rgba(0,0,0,.4)}
+.how-txt b{color:var(--lime);background:none}
 
 /* =========================================================
    03 XISの3つの特徴
@@ -269,7 +270,6 @@ section.price{min-height:100svh;justify-content:space-between;padding:calc(var(-
   .cmp td.x{font-size:calc(var(--u)*6.4)}
   .cmp-note{font-size:max(10px,calc(var(--u)*3))}
   .how-ph{min-height:calc(var(--uw)*50)}
-  .how-txt{font-size:calc(var(--u)*4);line-height:1.45;margin-top:calc(var(--u)*1.4)}
 }
 
 @media (max-width:767px) and (orientation:portrait) and (max-height:843px){
@@ -287,7 +287,6 @@ section.price{min-height:100svh;justify-content:space-between;padding:calc(var(-
   .cmp td.x{font-size:calc(var(--uw)*6.4)}
   .cmp-note{margin-top:calc(var(--uw)*.5)}
   .how-ph{min-height:calc(var(--uw)*50)}
-  .how-txt{font-size:calc(var(--uw)*4);line-height:1.4;margin-top:calc(var(--uw)*.8)}
 
   .feat{padding-top:calc(var(--uw)*1)}
   .rizap{font-size:calc(var(--u)*3.8);padding:calc(var(--uw)*.7) calc(var(--uw)*4);margin-bottom:calc(var(--uw)*1.5)}
@@ -471,9 +470,11 @@ document.addEventListener("click", function (e) {
 
     <div class="how-ph grow">
       <img src="p4-plank.jpg" alt="トレーナーと並んで笑顔でプランクをする女性" width="1203" height="955" loading="lazy">
-      <p class="how-catch"><b>3</b>人いても、<br>メニューは<b>3</b>人分。</p>
+      <div class="how-copy">
+        <p class="how-catch"><b>3</b>人いても、<br>メニューは<b>3</b>人分。</p>
+        <p class="how-txt">最大3名の少人数制だからこそ、<b>通いやすい価格</b>で、一人ひとりに合ったトレーニング指導を受けられます。</p>
+      </div>
     </div>
-    <p class="how-txt" style="font-size:12px">最大3名の少人数制だからこそ、<b>通いやすい価格</b>で、<br>一人ひとりに合ったトレーニング指導を受けられます。</p>
   </section>
 
   <!-- ===== SECTION 03 XISの3つの特徴 ===== -->
@@ -867,4 +868,3 @@ body.xis-editor-open .how-ph::before,body.xis-editor-open .how-ph::after{pointer
 })();
 </script>
 </body>
-</html>

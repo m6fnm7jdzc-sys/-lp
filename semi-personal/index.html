@@ -541,12 +541,28 @@ document.addEventListener("click", function (e) {
     });
   }
   var t;
-  function onResize() { clearTimeout(t); t = setTimeout(fit, 80); }
+  var lastWidth = window.innerWidth;
+  function onResize() {
+    clearTimeout(t);
+    t = setTimeout(function () {
+      var width = window.innerWidth;
+      if (width === lastWidth) return;
+      lastWidth = width;
+      fit();
+    }, 80);
+  }
+  function onOrientationChange() {
+    clearTimeout(t);
+    t = setTimeout(function () {
+      lastWidth = window.innerWidth;
+      fit();
+    }, 80);
+  }
   fit();
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
   window.addEventListener("load", fit);
   window.addEventListener("resize", onResize);
-  window.addEventListener("orientationchange", onResize);
+  window.addEventListener("orientationchange", onOrientationChange);
 })();
 
 (function fixedCta() {

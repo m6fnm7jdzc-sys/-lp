@@ -609,14 +609,12 @@ document.addEventListener("click", function (e) {
   var bar = document.getElementById("fixedCta");
   var fvBtn = document.querySelector('[data-cta="fv"]');
   var inline = Array.prototype.slice.call(document.querySelectorAll('.js-line:not([data-cta="fixed"])'));
-  var fullScreenSections = Array.prototype.slice.call(document.querySelectorAll(".how,.feat,.price"));
   if (!bar || !fvBtn) return;
   function onScroll() {
     var past = fvBtn.getBoundingClientRect().bottom < 0;
     var h = window.innerHeight;
     var overlap = inline.some(function (b) { var r = b.getBoundingClientRect(); return r.top < h && r.bottom > 0; });
-    var fullScreen = fullScreenSections.some(function (s) { var r = s.getBoundingClientRect(); return r.top < h && r.bottom > 0; });
-    bar.classList.toggle("show", past && !overlap && !fullScreen);
+    bar.classList.toggle("show", past && !overlap);
   }
   window.addEventListener("scroll", onScroll, { passive: true });
   window.addEventListener("resize", onScroll);

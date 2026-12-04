@@ -526,4 +526,87 @@ document.addEventListener("click", function (e) {
 
     <div class="zero">
       <p>入会金<b>0<span>円</span></b></p>
-      <
+      <p>無料体験<b>0<span>円</span></b></p>
+    </div>
+    <p class="pr-txt">ライフスタイルに合わせて、<br>通う回数をお選びいただけます。</p>
+    <p class="pr-note">※表示価格はすべて税込です。</p>
+  </section>
+
+  <!-- ===== SECTION 05 先行登録キャンペーン ===== -->
+  <section class="sl cp" id="campaign" data-screen-label="05 先行登録キャンペーン">
+    <p class="kick">先行登録キャンペーン</p>
+    <p class="cp-date">2027年1月 リニューアルオープン記念</p>
+    <p class="cp-tag">＼ 先着限定 ／</p>
+    <p class="cp-amt"><span class="mx">最大</span><b>45,200</b><span>円相当の</span></p>
+    <h2 class="cp-h">オープン特典！</h2>
+    <p class="cp-txt">LINE先行登録者限定で、<br>特別なキャンペーンをご用意しました。</p>
+
+    <div class="merit">
+      <h3>LINE登録で受け取れる<i>3</i>つのメリット</h3>
+      <ol>
+        <li><span>01</span>オープン限定<br>特典の<em>先行案内</em></li>
+        <li><span>02</span>無料体験の<br><em>優先予約</em></li>
+        <li><span>03</span>リニューアル<br>情報の<em>先行案内</em></li>
+      </ol>
+    </div>
+
+    <p class="cp-ok">通うかどうかは、詳細を見てから<br>決めていただいて大丈夫です。</p>
+    <a class="btn js-line" data-cta="campaign" href="https://lin.ee/ZtVk7vW" target="_blank" rel="noopener"><span class="ico">LINE</span>LINEで限定特典の案内を受け取る</a>
+    
+  </section>
+
+  <!-- ===== SECTION 06 店舗・アクセス ===== -->
+  <section class="sl acc" id="access" data-screen-label="06 店舗・アクセス">
+    <p class="kick">店舗・アクセス</p>
+    <h2 class="acc-name"><small>セミパーソナルジム</small><b>XIS（エクシス）蕨東口店</b></h2>
+    <p class="acc-open"><span>JR蕨駅東口 徒歩5分</span><span>2027年1月 リニューアルオープン</span></p>
+
+    <dl class="acc-dl">
+      <div><dt>所在地</dt><dd>〒335-0002 埼玉県蕨市塚越2丁目10-15<br>第二司ビル 1F</dd></div>
+      <div><dt>目印</dt><dd><b>焼肉きんぐ 蕨店</b>のお隣です</dd></div>
+      <div><dt>アクセス</dt><dd>JR蕨駅 東口から<b>徒歩5分</b></dd></div>
+      <div><dt>駐車場</dt><dd><b>2台</b>（屋根付き）</dd></div>
+      <div><dt>駐輪場</dt><dd>駐輪スペース<b>あり</b></dd></div>
+    </dl>
+
+    <div class="map grow"><iframe title="XIS 蕨東口店 地図" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+      src="https://www.google.com/maps?q=%E3%82%BB%E3%83%9F%E3%83%91%E3%83%BC%E3%82%BD%E3%83%8A%E3%83%AB%E3%82%B8%E3%83%A0%20XIS%EF%BC%88%E3%82%A8%E3%82%AF%E3%82%B7%E3%82%B9%EF%BC%89%20%E8%95%A8%E5%BA%97%20%E5%9F%BC%E7%8E%89%E7%9C%8C%E8%95%A8%E5%B8%82%E5%A1%9A%E8%B6%8A2%E4%B8%81%E7%9B%AE10-15&ll=35.8259129,139.6971833&z=16&hl=ja&output=embed"></iframe></div>
+
+    <a class="btn js-line" data-cta="access" href="https://lin.ee/ZtVk7vW" target="_blank" rel="noopener"><span class="ico">LINE</span>LINEで限定特典の案内を受け取る</a>
+  </section>
+
+</main>
+
+<footer class="ft">
+  <img src="logo-xis-kana-white.png" alt="XIS エクシス">
+  <p><a href="privacy.html">プライバシーポリシー</a></p>
+</footer>
+</div>
+
+<div class="fixed-cta" id="fixedCta">
+  <a class="btn js-line" data-cta="fixed" href="https://lin.ee/ZtVk7vW" target="_blank" rel="noopener"><span class="ico">LINE</span>LINEで限定特典の案内を受け取る<small>最大45,200円相当の先行特典をご案内</small></a>
+</div>
+
+<script>
+/* 追従LINEボタン */
+(function fixedCta() {
+  var bar = document.getElementById("fixedCta");
+  var fvBtn = document.querySelector('[data-cta="fv"]');
+  var inline = Array.prototype.slice.call(document.querySelectorAll('.js-line:not([data-cta="fixed"])'));
+  var fullScreenSections = Array.prototype.slice.call(document.querySelectorAll(".how,.feat,.price"));
+  if (!bar || !fvBtn) return;
+  function onScroll() {
+    var past = fvBtn.getBoundingClientRect().bottom < 0;
+    var h = window.innerHeight;
+    var overlap = inline.some(function (b) { var r = b.getBoundingClientRect(); return r.top < h && r.bottom > 0; });
+    var fullScreen = fullScreenSections.some(function (s) { var r = s.getBoundingClientRect(); return r.top < h && r.bottom > 0; });
+    bar.classList.toggle("show", past && !overlap && !fullScreen);
+  }
+  window.addEventListener("scroll", onScroll, { passive: true });
+  window.addEventListener("resize", onScroll);
+  onScroll();
+})();
+
+</script>
+</body>
+</html>

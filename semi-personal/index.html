@@ -40,8 +40,8 @@ em{font-style:normal}
 .sl{--uw:calc(min(100vw,480px)/100);
   --u:min(var(--uw),calc((100vh - var(--pb,0px))/var(--h)));
   --u:min(var(--uw),calc((100svh - var(--pb,0px))/var(--h)));
-  position:relative;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:center;
-  padding:calc(var(--u)*2) calc(var(--u)*5.5) calc(var(--u)*2 + var(--pb,0px));text-align:center;overflow:hidden}
+  position:relative;min-height:0;display:flex;flex-direction:column;justify-content:center;
+  padding:calc(var(--u)*2) calc(var(--u)*5.5) calc(var(--u)*2);text-align:center;overflow:hidden}
 .sl.with-bar{--pb:var(--bar)}
 .sl-bg{background:radial-gradient(60% 30% at 0% 0%,#E3F2DD 0%,rgba(227,242,221,0) 100%),radial-gradient(50% 25% at 100% 100%,#E3F2DD 0%,rgba(227,242,221,0) 100%),#fff}
 
@@ -65,7 +65,7 @@ em{font-style:normal}
 /* =========================================================
    01 ファーストビュー
    ========================================================= */
-.fv{--h:200;background:#111;color:#fff;justify-content:flex-start;padding:0 calc(var(--u)*5) calc(var(--u)*2)}
+.fv{--h:200;min-height:100vh;min-height:100svh;background:#111;color:#fff;justify-content:flex-start;padding:0 calc(var(--u)*5) calc(var(--u)*2)}
 /* 上：ロゴ帯（写真に重ねない） */
 .fv-top{position:absolute;top:0;left:0;right:0;z-index:2;display:flex;justify-content:space-between;align-items:flex-start;padding:calc(var(--uw)*3.4) 0 0 calc(var(--uw)*5)}
 .fv-logo{width:calc(var(--uw)*14);filter:drop-shadow(0 1px 6px rgba(0,0,0,.45))}
@@ -323,7 +323,7 @@ document.addEventListener("click", function (e) {
 
 </script>
 <noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=957511273963780&ev=PageView&noscript=1"/></noscript>
-<style type="text/css">.fc-ph.price{background:radial-gradient(circle at 50% 38%,rgba(231,249,14,.12),transparent 58%),linear-gradient(145deg,#17532F,#2E8B57);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(var(--u)*.7);padding:calc(var(--u)*1.6);text-align:center;line-height:1.1}.fc-ph.price small{font-weight:700;font-size:calc(var(--u)*3.6);letter-spacing:.08em}.fc-ph.price b{display:flex;align-items:baseline;justify-content:center;white-space:nowrap;font-family:var(--en);font-style:normal;font-weight:800;font-size:calc(var(--u)*8.8);line-height:1;color:var(--lime);letter-spacing:-.045em;margin:0;text-shadow:0 2px 6px rgba(0,0,0,.2)}.fc-ph.price b span{font-family:var(--jp);font-style:normal;font-size:.36em;color:#fff;margin-left:2px}.fc-ph.price em{font-size:calc(var(--u)*2.7);opacity:.9;margin:0;white-space:nowrap}</style><style type="text/css">.feat .h2{font-size:calc(var(--u)*7.2);line-height:1.35}.feat .fc-list{gap:calc(var(--u)*3.2)}.feat .fc{grid-template-columns:calc(var(--u)*29) minmax(0,1fr);gap:calc(var(--u)*2.8);padding:calc(var(--u)*2.2) calc(var(--u)*3) calc(var(--u)*2.2) calc(var(--u)*2.2)}.feat .fc-ph{height:calc(var(--u)*29)}.feat .fc-n{gap:calc(var(--u)*1.2)}.feat .fc-n span{width:calc(var(--u)*9.2);height:calc(var(--u)*9.2);font-size:calc(var(--u)*4.7)}.feat .fc h3{white-space:normal;font-size:calc(var(--u)*5.4);line-height:1.28;letter-spacing:.01em}.feat .fc p{font-size:calc(var(--u)*4.2);line-height:1.55;margin-top:calc(var(--u)*1.5);letter-spacing:.01em}</style><style type="text/css">.how{min-height:0;justify-content:flex-start}.how-ph{flex:0 0 auto;height:calc(var(--u)*42)}.cp{min-height:0;justify-content:flex-start}.cp .btn{font-size:calc(var(--u)*3.8);letter-spacing:.02em;gap:calc(var(--u)*1.8);white-space:nowrap;padding-left:calc(var(--u)*2);padding-right:calc(var(--u)*10)}</style><style type="text/css">.how{--pb:calc(var(--bar) - var(--u)*2);min-height:0;justify-content:flex-start}.how-ph{flex:0 0 auto;height:calc(var(--u)*42)}.feat{padding-top:calc(var(--u)*2)}.cp{min-height:0;justify-content:flex-start;padding-bottom:calc(var(--u)*2)}.cp .btn{font-size:calc(var(--u)*3.8);letter-spacing:.02em;gap:calc(var(--u)*1.8);white-space:nowrap;padding-left:calc(var(--u)*2);padding-right:calc(var(--u)*10)}.acc{padding-top:calc(var(--u)*2)}</style><style type="text/css">.sl.how.with-bar{--pb:calc(var(--bar) - var(--u)*2)}</style></head>
+<style type="text/css">.fc-ph.price{background:radial-gradient(circle at 50% 38%,rgba(231,249,14,.12),transparent 58%),linear-gradient(145deg,#17532F,#2E8B57);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(var(--u)*.7);padding:calc(var(--u)*1.6);text-align:center;line-height:1.1}.fc-ph.price small{font-weight:700;font-size:calc(var(--u)*3.6);letter-spacing:.08em}.fc-ph.price b{display:flex;align-items:baseline;justify-content:center;white-space:nowrap;font-family:var(--en);font-style:normal;font-weight:800;font-size:calc(var(--u)*8.8);line-height:1;color:var(--lime);letter-spacing:-.045em;margin:0;text-shadow:0 2px 6px rgba(0,0,0,.2)}.fc-ph.price b span{font-family:var(--jp);font-style:normal;font-size:.36em;color:#fff;margin-left:2px}.fc-ph.price em{font-size:calc(var(--u)*2.7);opacity:.9;margin:0;white-space:nowrap}</style><style type="text/css">.feat .h2{font-size:calc(var(--u)*7.2);line-height:1.35}.feat .fc-list{gap:calc(var(--u)*3.2)}.feat .fc{grid-template-columns:calc(var(--u)*29) minmax(0,1fr);gap:calc(var(--u)*2.8);padding:calc(var(--u)*2.2) calc(var(--u)*3) calc(var(--u)*2.2) calc(var(--u)*2.2)}.feat .fc-ph{height:calc(var(--u)*29)}.feat .fc-n{gap:calc(var(--u)*1.2)}.feat .fc-n span{width:calc(var(--u)*9.2);height:calc(var(--u)*9.2);font-size:calc(var(--u)*4.7)}.feat .fc h3{white-space:normal;font-size:calc(var(--u)*5.4);line-height:1.28;letter-spacing:.01em}.feat .fc p{font-size:calc(var(--u)*4.2);line-height:1.55;margin-top:calc(var(--u)*1.5);letter-spacing:.01em}</style><style type="text/css">.how{min-height:0;justify-content:flex-start}.how-ph{flex:0 0 auto;height:calc(var(--u)*42)}.cp{min-height:0;justify-content:flex-start}.cp .btn{font-size:calc(var(--u)*3.8);letter-spacing:.02em;gap:calc(var(--u)*1.8);white-space:nowrap;padding-left:calc(var(--u)*2);padding-right:calc(var(--u)*10)}</style><style type="text/css">.how{--pb:var(--bar);min-height:0;justify-content:flex-start}.how-ph{flex:0 0 auto;height:calc(var(--u)*42)}.feat{padding-top:calc(var(--u)*2)}.cp{min-height:0;justify-content:flex-start;padding-bottom:calc(var(--u)*2)}.cp .btn{font-size:calc(var(--u)*3.8);letter-spacing:.02em;gap:calc(var(--u)*1.8);white-space:nowrap;padding-left:calc(var(--u)*2);padding-right:calc(var(--u)*10)}.acc{padding-top:calc(var(--u)*2)}</style><style type="text/css">.sl.how.with-bar{--pb:var(--bar)}</style></head>
 
 <body>
 <div class="lp">
@@ -513,7 +513,7 @@ document.addEventListener("click", function (e) {
 
 <script>
 /* XIS ティザーLP2
-   1) 各セクションを「スマホ1画面にぴったり収まる最大サイズ」に自動調整
+   1) 各セクションの内容を、追従CTAと重ならない画面内に収まる最大サイズへ調整
    2) 追従LINEボタン */
 (function fitSlides() {
   var slides = Array.prototype.slice.call(document.querySelectorAll(".sl"));
@@ -531,9 +531,9 @@ document.addEventListener("click", function (e) {
       for (var i = 0; i < 10; i++) {
         s.style.setProperty("--u", u + "px");
         var h = s.offsetHeight;
-        if (h <= H + 0.5) break;
-        // 高さは --u にほぼ比例（追従ボタン分の余白だけ固定）
-        u = u * (H - pb - fixedPx) / (h - pb - fixedPx) * 0.995;
+        if (h <= H - pb + 0.5) break;
+        // 固定CTAの高さを除いた画面内に収まるよう縮小する
+        u = u * (H - pb - fixedPx) / (h - fixedPx) * 0.995;
       }
       s.classList.remove("measuring");
     });

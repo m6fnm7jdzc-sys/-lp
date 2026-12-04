@@ -14,7 +14,7 @@
 /* =========================================================
    XIS ティザーLP2（/semi-personal/）
    元ティザーLPのデザイン（白 × 深緑 × ライム）を踏襲
-   文字・画像のサイズは画面幅を基準にし、画面高に応じて変化させない
+   文字・画像のサイズは画面幅と安定した画面高(svh)を基準に調整する
    ========================================================= */
 :root{
   --ink:#141414; --text:#222; --muted:#6E6E6E; --line:#E4E4E2;
@@ -61,7 +61,7 @@ em{font-style:normal}
 /* =========================================================
    01 ファーストビュー
    ========================================================= */
-.fv{background:#111;color:#fff;justify-content:flex-start;padding:0 calc(var(--u)*5) calc(var(--u)*3.6)}
+.fv{--u:min(var(--uw),calc(100svh/190));background:#111;color:#fff;justify-content:flex-start;padding:0 calc(var(--u)*5) calc(var(--u)*3.6)}
 /* 上：ロゴ帯（写真に重ねない） */
 .fv-top{position:absolute;top:0;left:0;right:0;z-index:2;display:flex;justify-content:space-between;align-items:flex-start;padding:calc(var(--uw)*3.4) 0 0 calc(var(--uw)*5)}
 .fv-logo{width:calc(var(--uw)*14);filter:drop-shadow(0 1px 6px rgba(0,0,0,.45))}
@@ -115,7 +115,7 @@ em{font-style:normal}
 /* =========================================================
    02 新しいジムの仕組み
    ========================================================= */
-.how{min-height:0;justify-content:flex-start}
+.how{--u:min(var(--uw),calc(100svh/240));min-height:100svh;justify-content:flex-start;padding:calc(var(--u)*2) calc(var(--u)*5.5) 0}
 .grow{flex:1 0 auto}
 .cmp{width:100%;border-collapse:separate;border-spacing:0;table-layout:fixed;margin-top:calc(var(--u)*4.4);background:#fff;border-radius:calc(var(--u)*3);box-shadow:0 calc(var(--u)*1) calc(var(--u)*5) rgba(23,83,47,.08)}
 .cmp th,.cmp td{vertical-align:middle;padding:calc(var(--u)*2.4) calc(var(--u)*.6);border-bottom:1px solid var(--line);line-height:1.3;text-align:center}
@@ -131,7 +131,7 @@ em{font-style:normal}
 .cmp td.x{background:var(--g1);color:var(--g5);font-size:calc(var(--u)*7.4);line-height:1}
 .cmp tbody tr:last-child td.x{border-radius:0 0 calc(var(--u)*3) calc(var(--u)*3)}
 .cmp-note{font-size:calc(var(--u)*3);color:var(--muted);margin-top:calc(var(--u)*1.8);text-align:left}
-.how-ph{flex:0 0 auto;position:relative;margin:calc(var(--u)*5) calc(var(--u)*-5.5) 0;height:calc(var(--u)*42);overflow:hidden}
+.how-ph{flex:1 0 auto;position:relative;margin:calc(var(--u)*5) calc(var(--u)*-5.5) 0;height:calc(var(--u)*42);overflow:hidden}
 .how-ph img{width:100%;height:100%;object-fit:cover;object-position:50% 28%}
 .how-ph::before{content:"";position:absolute;inset:0 0 auto;height:22%;background:linear-gradient(#fff,rgba(255,255,255,0));z-index:1}
 .how-ph::after{content:"";position:absolute;inset:auto 0 0;height:60%;background:linear-gradient(rgba(15,74,39,0),rgba(15,74,39,.82));}
@@ -143,16 +143,16 @@ em{font-style:normal}
 /* =========================================================
    03 XISの3つの特徴
    ========================================================= */
-.feat{min-height:0;justify-content:flex-start;padding-top:calc(var(--u)*3)}.feat .h2{font-size:calc(var(--u)*7.2);line-height:1.35}
+.feat{--u:min(var(--uw),calc(100svh/205));min-height:100svh;justify-content:flex-start;padding:calc(var(--u)*2) calc(var(--u)*5.5) 0}.feat .h2{font-size:calc(var(--u)*7.2);line-height:1.35}
 .rizap{display:inline-block;align-self:center;background:linear-gradient(90deg,#17532F,#2E8B57);color:#fff;font-weight:900;font-size:calc(var(--u)*4.4);letter-spacing:.06em;padding:calc(var(--u)*1.2) calc(var(--u)*6);clip-path:polygon(calc(var(--u)*2.4) 0,100% 0,calc(100% - calc(var(--u)*2.4)) 100%,0 100%);margin-bottom:calc(var(--u)*4)}
 .rizap b{color:var(--lime)}
-.fc-list{display:grid;gap:calc(var(--u)*3.2);margin-top:calc(var(--u)*5);text-align:left}
+.fc-list{display:grid;grid-template-rows:repeat(3,minmax(0,1fr));flex:1 0 auto;gap:calc(var(--u)*3.2);margin-top:calc(var(--u)*5);text-align:left}
 .fc{display:grid;grid-template-columns:calc(var(--u)*23) minmax(0,1fr);gap:calc(var(--u)*2.8);align-items:center;background:linear-gradient(90deg,#fff,var(--g0));border-radius:calc(var(--u)*3.4);padding:calc(var(--u)*2.2) calc(var(--u)*3) calc(var(--u)*2.2) calc(var(--u)*2.2);box-shadow:0 calc(var(--u)*.6) calc(var(--u)*3) rgba(23,83,47,.08)}
 .fc-ph{position:relative;height:calc(var(--u)*29);border-radius:calc(var(--u)*2);overflow:hidden}
 .fc-ph img{width:100%;height:100%;object-fit:cover}
 .fc-ph.price{background:radial-gradient(circle at 50% 38%,rgba(231,249,14,.12),transparent 58%),linear-gradient(145deg,#17532F,#2E8B57);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(var(--u)*.7);padding:calc(var(--u)*1.6);text-align:center;line-height:1.1}
 .fc-ph.price small{font-weight:700;font-size:calc(var(--u)*3.6);letter-spacing:.08em}
-.fc-ph.price b{display:flex;align-items:baseline;justify-content:center;white-space:nowrap;font-family:var(--en);font-style:normal;font-weight:800;font-size:calc(var(--u)*8.8);line-height:1;color:var(--lime);letter-spacing:-.045em;margin:0;text-shadow:0 2px 6px rgba(0,0,0,.2)}
+.fc-ph.price b{display:flex;align-items:baseline;justify-content:center;white-space:nowrap;font-family:var(--en);font-style:normal;font-weight:800;font-size:calc(var(--u)*5.8);line-height:1;color:var(--lime);letter-spacing:-.045em;margin:0;text-shadow:0 2px 6px rgba(0,0,0,.2)}
 .fc-ph.price b span{font-family:var(--jp);font-style:normal;font-size:.36em;color:#fff;margin-left:2px}
 .fc-ph.price em{font-size:calc(var(--u)*2.7);opacity:.9;margin:0;white-space:nowrap}
 .fc-n{display:flex;flex-direction:column;align-items:flex-start;gap:calc(var(--u)*1.2)}
@@ -163,7 +163,7 @@ em{font-style:normal}
 /* =========================================================
    04 料金
    ========================================================= */
-.price{min-height:0;justify-content:flex-start}
+section.price{--u:min(var(--uw),calc(100svh/220));min-height:100svh;justify-content:space-between;padding:calc(var(--u)*2) calc(var(--u)*5.5)}
 .pr-hero{margin-top:calc(var(--u)*5);display:flex;align-items:center;justify-content:center;gap:calc(var(--u)*3)}
 .pr-hero .tag{flex:none;width:calc(var(--u)*21);height:calc(var(--u)*21);border-radius:50%;background:var(--g9);color:#fff;display:grid;place-content:center;font-weight:700;font-size:calc(var(--u)*4);line-height:1.25;letter-spacing:.04em}
 .pr-hero .tag b{font-family:var(--en);font-size:1.5em;color:var(--lime)}
@@ -195,7 +195,7 @@ em{font-style:normal}
 /* =========================================================
    05 先行登録キャンペーン（元デザイン準拠）
    ========================================================= */
-.cp{min-height:0;justify-content:flex-start;padding-bottom:calc(var(--u)*3);background:linear-gradient(160deg,#F1F8EE 0%,#fff 45%,#EEF7EA 100%)}
+.cp{min-height:100svh;justify-content:center;padding-bottom:calc(var(--u)*3);background:linear-gradient(160deg,#F1F8EE 0%,#fff 45%,#EEF7EA 100%)}
 .cp-date{font-weight:900;color:var(--g7);font-size:calc(var(--u)*4.6);letter-spacing:.04em;margin-top:calc(var(--u)*4)}
 .cp-tag{display:inline-block;align-self:center;margin-top:calc(var(--u)*2.2);background:var(--lime);color:var(--g9);font-weight:900;font-size:calc(var(--u)*4.8);letter-spacing:.12em;padding:calc(var(--u)*.6) calc(var(--u)*7);clip-path:polygon(calc(var(--u)*2.4) 0,100% 0,calc(100% - calc(var(--u)*2.4)) 100%,0 100%)}
 .cp-amt{display:flex;align-items:center;justify-content:center;gap:calc(var(--u)*1.4);margin-top:calc(var(--u)*2.4);color:var(--g9);white-space:nowrap}
@@ -220,7 +220,7 @@ em{font-style:normal}
 /* =========================================================
    06 店舗・アクセス
    ========================================================= */
-.acc{min-height:0;justify-content:flex-start;background:#F4F4F2}
+.acc{--u:min(var(--uw),calc(100svh/180));min-height:100svh;justify-content:center;background:#F4F4F2}
 .acc-name{margin-top:calc(var(--u)*3.2)}
 .acc-name small{display:block;font-weight:700;font-size:calc(var(--u)*3.3);color:var(--muted);letter-spacing:.1em}
 .acc-name b{display:block;font-weight:900;font-size:calc(var(--u)*6.2);color:var(--ink);letter-spacing:.04em;line-height:1.4}
@@ -510,12 +510,14 @@ document.addEventListener("click", function (e) {
   var bar = document.getElementById("fixedCta");
   var fvBtn = document.querySelector('[data-cta="fv"]');
   var inline = Array.prototype.slice.call(document.querySelectorAll('.js-line:not([data-cta="fixed"])'));
+  var fullScreenSections = Array.prototype.slice.call(document.querySelectorAll(".how,.feat,.price"));
   if (!bar || !fvBtn) return;
   function onScroll() {
     var past = fvBtn.getBoundingClientRect().bottom < 0;
     var h = window.innerHeight;
     var overlap = inline.some(function (b) { var r = b.getBoundingClientRect(); return r.top < h && r.bottom > 0; });
-    bar.classList.toggle("show", past && !overlap);
+    var fullScreen = fullScreenSections.some(function (s) { var r = s.getBoundingClientRect(); return r.top < h && r.bottom > 0; });
+    bar.classList.toggle("show", past && !overlap && !fullScreen);
   }
   window.addEventListener("scroll", onScroll, { passive: true });
   window.addEventListener("resize", onScroll);

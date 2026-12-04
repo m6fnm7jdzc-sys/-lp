@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<base href="https://gym-xis.com/semi-personal/">
 <title>2027年1月リニューアルオープン｜最大3名の少人数制 セミパーソナルジム XIS 蕨東口店（JR蕨駅東口 徒歩5分）</title>
 <meta name="description" content="パーソナルジムでも、24時間ジムでもない。最大3名の少人数制セミパーソナルジムXISが2027年1月、蕨にリニューアルオープン。1回あたり3,900円（月6回プラン）。入会金0円・体験料0円。先着限定・最大45,200円相当の先行特典を公式LINEでご案内中。">
 <meta name="robots" content="noindex">
@@ -14,7 +15,7 @@
 /* =========================================================
    XIS ティザーLP2（/semi-personal/）
    元ティザーLPのデザイン（白 × 深緑 × ライム）を踏襲
-   文字・画像のサイズは画面幅と安定した画面高(svh)を基準に調整する
+   文字・画像のサイズは画面幅を基準にし、短い画面では余白を調整する
    ========================================================= */
 :root{
   --ink:#141414; --text:#222; --muted:#6E6E6E; --line:#E4E4E2;
@@ -52,7 +53,6 @@ em{font-style:normal}
   background:linear-gradient(180deg,#5CC243 0%,#2E9E34 55%,#1F8A2C 100%);box-shadow:0 calc(var(--u)*1.1) 0 #13651F,inset 0 2px 0 rgba(255,255,255,.35);transition:transform .12s,box-shadow .12s}
 .btn:active{transform:translateY(3px);box-shadow:0 2px 0 #13651F}
 .btn .ico{flex:none;width:calc(var(--u)*10.5);height:calc(var(--u)*7.4);border-radius:50%;background:#fff;color:#1F8A2C;font-family:var(--en);font-size:calc(var(--u)*2.7);font-weight:900;display:grid;place-items:center;letter-spacing:0;position:relative}
-.btn .ico::after{content:"";position:absolute;right:calc(var(--u)*-2.4);top:15%;bottom:15%;width:1px;background:rgba(255,255,255,.5)}
 .btn::after{content:"";position:absolute;right:calc(var(--u)*6);top:50%;width:calc(var(--u)*2.2);height:calc(var(--u)*2.2);margin-top:calc(var(--u)*-1.2);border-top:2.5px solid #fff;border-right:2.5px solid #fff;transform:rotate(45deg)}
 .btn-note{font-weight:700;font-size:calc(var(--u)*3.2);line-height:1.6;margin-top:calc(var(--u)*3);color:var(--text);letter-spacing:.05em}
 .btn-note.lines{display:flex;align-items:center;gap:calc(var(--u)*3);justify-content:center}
@@ -252,6 +252,88 @@ section.price{min-height:100svh;justify-content:space-between;padding:calc(var(-
 .fixed-cta .btn small{width:100%;text-align:center;font-size:10.5px;font-weight:700;opacity:.92;letter-spacing:.04em}
 .fixed-cta .btn .ico{width:38px;height:26px;font-size:9.5px}
 
+/* Mobile portrait: keep text width-based and compact spacing on shorter screens. */
+@media (max-width:767px) and (orientation:portrait){
+  .sl{--u:min(var(--uw),3.8px)}
+  .how{padding-top:calc(var(--u)*1.5)}
+  .how .h2{font-size:calc(var(--u)*5.4);line-height:1.25;margin-top:calc(var(--u)*1)}
+  .cmp{margin-top:calc(var(--u)*2)}
+  .cmp col.c1{width:43%}
+  .cmp col.c4{width:20%}
+  .cmp th,.cmp td{padding-top:calc(var(--u)*1.8);padding-bottom:calc(var(--u)*1.8)}
+  .cmp thead th{font-size:max(10px,calc(var(--u)*2.6));padding-left:0;padding-right:0}
+  .cmp thead th:nth-child(2),.cmp thead th:nth-child(3){white-space:nowrap}
+  .cmp tbody th{font-size:max(11px,calc(var(--u)*3.5));padding-left:calc(var(--u)*1.5)}
+  .cmp td{font-size:calc(var(--u)*5.5)}
+  .cmp td.x{font-size:calc(var(--u)*6.4)}
+  .cmp-note{font-size:max(10px,calc(var(--u)*3))}
+  .how-ph{min-height:calc(var(--uw)*50)}
+  .how-txt{font-size:calc(var(--u)*4);line-height:1.45;margin-top:calc(var(--u)*1.4)}
+}
+
+@media (max-width:767px) and (orientation:portrait) and (max-height:843px){
+  .fv-space{flex-basis:calc(var(--uw)*32)}
+  .fv{padding-bottom:calc(var(--uw)*2.8)}
+  .fv .btn{margin-top:calc(var(--uw)*2.4)}
+
+  .how{padding:calc(var(--uw)*1) calc(var(--u)*5.5) calc(var(--uw)*2)}
+  .how .h2{font-size:calc(var(--uw)*5.2);line-height:1.25;margin-top:calc(var(--uw)*1)}
+  .cmp{margin-top:calc(var(--uw)*1.5)}
+  .cmp th,.cmp td{padding-top:calc(var(--uw)*1);padding-bottom:calc(var(--uw)*1)}
+  .cmp thead th{padding-top:calc(var(--uw)*1.2)}
+  .cmp tbody th{font-size:max(11px,calc(var(--u)*3.5));padding-left:calc(var(--uw)*1.5)}
+  .cmp td{font-size:calc(var(--uw)*5.5)}
+  .cmp td.x{font-size:calc(var(--uw)*6.4)}
+  .cmp-note{margin-top:calc(var(--uw)*.5)}
+  .how-ph{min-height:calc(var(--uw)*50)}
+  .how-txt{font-size:calc(var(--uw)*4);line-height:1.4;margin-top:calc(var(--uw)*.8)}
+
+  .feat{padding-top:calc(var(--uw)*1)}
+  .rizap{font-size:calc(var(--u)*3.8);padding:calc(var(--uw)*.7) calc(var(--uw)*4);margin-bottom:calc(var(--uw)*1.5)}
+  .feat .h2{font-size:calc(var(--uw)*6.4);margin-top:calc(var(--uw)*1.2)}
+  .fc-list{flex:1 1 0%;min-height:0;gap:calc(var(--uw)*1.5);margin-top:calc(var(--uw)*2)}
+  .fc{grid-template-columns:calc(var(--uw)*19) minmax(0,1fr);gap:calc(var(--uw)*1.5);padding:calc(var(--uw)*1) calc(var(--uw)*1.5);min-height:0}
+  .fc-ph{height:calc(var(--uw)*22)}
+  .fc-n{gap:calc(var(--uw)*.6)}
+  .fc-n span{width:calc(var(--uw)*7.5);height:calc(var(--uw)*7.5)}
+  .fc h3{font-size:max(11px,calc(var(--u)*3.5));white-space:normal}
+  .fc p{font-size:max(12px,calc(var(--u)*3.8));line-height:1.4;margin-top:calc(var(--uw)*.7)}
+
+  section.price{padding-top:calc(var(--uw)*1)}
+  .pr-hero{margin-top:calc(var(--uw)*2)}
+  .pr-hero .tag{width:calc(var(--uw)*18);height:calc(var(--uw)*18)}
+  .pr-hero .amt b{font-size:calc(var(--uw)*15)}
+  .plans{margin-top:calc(var(--uw)*2)}
+  .plans li{padding-top:calc(var(--uw)*2.5);padding-bottom:calc(var(--uw)*2.5)}
+  .plans li.hd{font-size:max(11px,calc(var(--u)*3.4));padding-top:calc(var(--uw)*1.8);padding-bottom:calc(var(--uw)*1.8)}
+  .zero{margin-top:calc(var(--uw)*2)}
+  .pr-txt{font-size:max(13px,calc(var(--u)*4.5));line-height:1.4;margin-top:calc(var(--uw)*2)}
+  .pr-note{font-size:max(10px,calc(var(--u)*3));margin-top:calc(var(--uw)*1)}
+
+  .cp-date{font-size:max(14px,calc(var(--u)*4.2));margin-top:calc(var(--uw)*2)}
+  .cp-tag{font-size:max(15px,calc(var(--u)*4.4));margin-top:calc(var(--uw)*1)}
+  .cp-amt{margin-top:calc(var(--uw)*1)}
+  .cp-txt{font-size:max(12px,calc(var(--u)*3.4));margin-top:calc(var(--uw)*1)}
+  .merit{margin-top:calc(var(--uw)*2);padding:calc(var(--uw)*2)}
+  .merit h3{font-size:max(12px,calc(var(--u)*3.6))}
+  .merit ol{margin-top:calc(var(--uw)*2)}
+  .merit li{font-size:max(11.5px,calc(var(--u)*3.2))}
+  .merit li span{width:calc(var(--uw)*9);height:calc(var(--uw)*9);margin-bottom:calc(var(--uw)*1)}
+  .cp-ok{font-size:max(12px,calc(var(--u)*3.3));margin:calc(var(--uw)*2) 0}
+
+  .acc{padding-top:calc(var(--uw)*2)}
+  .acc-name{margin-top:calc(var(--uw)*2)}
+  .acc-name b{font-size:calc(var(--uw)*5.5)}
+  .acc-open{gap:calc(var(--uw)*.7);margin-top:calc(var(--uw)*1.5)}
+  .acc-open span{font-size:max(9.5px,calc(var(--u)*2.8));padding:calc(var(--uw)*.5) calc(var(--uw)*1.2);white-space:nowrap}
+  .acc-dl{margin-top:calc(var(--uw)*2)}
+  .acc-dl div{grid-template-columns:calc(var(--uw)*21) 1fr}
+  .acc-dl dt{font-size:max(11px,calc(var(--u)*3.1));padding-top:calc(var(--uw)*1.5);padding-bottom:calc(var(--uw)*1.5)}
+  .acc-dl dd{font-size:max(12px,calc(var(--u)*3.2));padding-top:calc(var(--uw)*1.5);padding-bottom:calc(var(--uw)*1.5)}
+  .map{height:calc(var(--uw)*28)}
+  .acc .btn{font-size:max(12px,calc(var(--u)*3.2));min-height:52px;margin-top:calc(var(--uw)*2)}
+}
+
 </style>
 <!-- 計測：LINEクリック＝CompleteRegistration（IDは js/tracking-teaser.js で設定） -->
 <script>
@@ -436,7 +518,7 @@ document.addEventListener("click", function (e) {
     <ul class="plans">
       <li class="hd"><span>プラン</span><span>月額料金</span><span>1回あたり</span></li>
       
-      <li><p class="pn">月<i>2</i>回</p><p class="pm">9,600<span>円</span></p><p class="pp">4,800円</p></li>
+      <li><p class="pn">月<i>2</i>回</p><p class="pm">9,800<span>円</span></p><p class="pp">4,900円</p></li>
       <li><p class="pn">月<i>4</i>回</p><p class="pm">17,600<span>円</span></p><p class="pp">4,400円</p></li>
       <li class="rec"><p class="pn">月<i>6</i>回</p><p class="pm">23,400<span>円</span></p><p class="pp">3,900円</p></li>
       <li><p class="pn">月<i>8</i>回</p><p class="pm">29,800<span>円</span></p><p class="pp">3,725円</p></li>
@@ -444,87 +526,4 @@ document.addEventListener("click", function (e) {
 
     <div class="zero">
       <p>入会金<b>0<span>円</span></b></p>
-      <p>無料体験<b>0<span>円</span></b></p>
-    </div>
-    <p class="pr-txt">ライフスタイルに合わせて、<br>通う回数をお選びいただけます。</p>
-    <p class="pr-note">※表示価格はすべて税込です。</p>
-  </section>
-
-  <!-- ===== SECTION 05 先行登録キャンペーン ===== -->
-  <section class="sl cp" id="campaign" data-screen-label="05 先行登録キャンペーン">
-    <p class="kick">先行登録キャンペーン</p>
-    <p class="cp-date">2027年1月 リニューアルオープン記念</p>
-    <p class="cp-tag">＼ 先着限定 ／</p>
-    <p class="cp-amt"><span class="mx">最大</span><b>45,200</b><span>円相当の</span></p>
-    <h2 class="cp-h">オープン特典！</h2>
-    <p class="cp-txt">LINE先行登録者限定で、<br>特別なキャンペーンをご用意しました。</p>
-
-    <div class="merit">
-      <h3>LINE登録で受け取れる<i>3</i>つのメリット</h3>
-      <ol>
-        <li><span>01</span>オープン限定<br>特典の<em>先行案内</em></li>
-        <li><span>02</span>無料体験の<br><em>優先予約</em></li>
-        <li><span>03</span>リニューアル<br>情報の<em>先行案内</em></li>
-      </ol>
-    </div>
-
-    <p class="cp-ok">通うかどうかは、詳細を見てから<br>決めていただいて大丈夫です。</p>
-    <a class="btn js-line" data-cta="campaign" href="https://lin.ee/ZtVk7vW" target="_blank" rel="noopener"><span class="ico">LINE</span>LINEで限定特典の案内を受け取る</a>
-    
-  </section>
-
-  <!-- ===== SECTION 06 店舗・アクセス ===== -->
-  <section class="sl acc" id="access" data-screen-label="06 店舗・アクセス">
-    <p class="kick">店舗・アクセス</p>
-    <h2 class="acc-name"><small>セミパーソナルジム</small><b>XIS（エクシス）蕨東口店</b></h2>
-    <p class="acc-open"><span>JR蕨駅東口 徒歩5分</span><span>2027年1月 リニューアルオープン</span></p>
-
-    <dl class="acc-dl">
-      <div><dt>所在地</dt><dd>〒335-0002 埼玉県蕨市塚越2丁目10-15<br>第二司ビル 1F</dd></div>
-      <div><dt>目印</dt><dd><b>焼肉きんぐ 蕨店</b>のお隣です</dd></div>
-      <div><dt>アクセス</dt><dd>JR蕨駅 東口から<b>徒歩5分</b></dd></div>
-      <div><dt>駐車場</dt><dd><b>2台</b>（屋根付き）</dd></div>
-      <div><dt>駐輪場</dt><dd>駐輪スペース<b>あり</b></dd></div>
-    </dl>
-
-    <div class="map grow"><iframe title="XIS 蕨東口店 地図" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
-      src="https://www.google.com/maps?q=%E3%82%BB%E3%83%9F%E3%83%91%E3%83%BC%E3%82%BD%E3%83%8A%E3%83%AB%E3%82%B8%E3%83%A0%20XIS%EF%BC%88%E3%82%A8%E3%82%AF%E3%82%B7%E3%82%B9%EF%BC%89%20%E8%95%A8%E5%BA%97%20%E5%9F%BC%E7%8E%89%E7%9C%8C%E8%95%A8%E5%B8%82%E5%A1%9A%E8%B6%8A2%E4%B8%81%E7%9B%AE10-15&ll=35.8259129,139.6971833&z=16&hl=ja&output=embed"></iframe></div>
-
-    <a class="btn js-line" data-cta="access" href="https://lin.ee/ZtVk7vW" target="_blank" rel="noopener"><span class="ico">LINE</span>LINEで限定特典の案内を受け取る</a>
-  </section>
-
-</main>
-
-<footer class="ft">
-  <img src="logo-xis-kana-white.png" alt="XIS エクシス">
-  <p><a href="privacy.html">プライバシーポリシー</a></p>
-</footer>
-</div>
-
-<div class="fixed-cta" id="fixedCta">
-  <a class="btn js-line" data-cta="fixed" href="https://lin.ee/ZtVk7vW" target="_blank" rel="noopener"><span class="ico">LINE</span>LINEで限定特典の案内を受け取る<small>最大45,200円相当の先行特典をご案内</small></a>
-</div>
-
-<script>
-/* 追従LINEボタン */
-(function fixedCta() {
-  var bar = document.getElementById("fixedCta");
-  var fvBtn = document.querySelector('[data-cta="fv"]');
-  var inline = Array.prototype.slice.call(document.querySelectorAll('.js-line:not([data-cta="fixed"])'));
-  var fullScreenSections = Array.prototype.slice.call(document.querySelectorAll(".how,.feat,.price"));
-  if (!bar || !fvBtn) return;
-  function onScroll() {
-    var past = fvBtn.getBoundingClientRect().bottom < 0;
-    var h = window.innerHeight;
-    var overlap = inline.some(function (b) { var r = b.getBoundingClientRect(); return r.top < h && r.bottom > 0; });
-    var fullScreen = fullScreenSections.some(function (s) { var r = s.getBoundingClientRect(); return r.top < h && r.bottom > 0; });
-    bar.classList.toggle("show", past && !overlap && !fullScreen);
-  }
-  window.addEventListener("scroll", onScroll, { passive: true });
-  window.addEventListener("resize", onScroll);
-  onScroll();
-})();
-
-</script>
-</body>
-</html>
+      <

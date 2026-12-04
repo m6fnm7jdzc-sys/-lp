@@ -132,8 +132,8 @@ em{font-style:normal}
 .cmp td.x{background:var(--g1);color:var(--g5);font-size:calc(var(--u)*7.4);line-height:1}
 .cmp tbody tr:last-child td.x{border-radius:0 0 calc(var(--u)*3) calc(var(--u)*3)}
 .cmp-note{font-size:calc(var(--u)*3);color:var(--muted);margin-top:calc(var(--u)*1);text-align:left}
-.how-ph{flex:1 0 auto;position:relative;margin:calc(var(--u)*3) calc(var(--u)*-5.5) 0;height:calc(var(--u)*42);min-height:calc(var(--uw)*55);overflow:hidden;background:var(--g0)}
-.how-ph img{width:100%;height:100%;object-fit:cover;object-position:60% 28%}
+.how-ph{flex:0 0 auto;position:relative;margin:calc(var(--u)*3) calc(var(--u)*-5.5) 0;height:auto;min-height:0;aspect-ratio:1203/955;overflow:hidden;background:var(--g0)}
+.how-ph img{width:100%;height:100%;object-fit:contain}
 .how-ph::before{content:"";position:absolute;inset:0 0 auto;height:22%;background:linear-gradient(#fff,rgba(255,255,255,0));z-index:1}
 .how-copy{position:absolute;left:calc(var(--uw)*3);right:calc(var(--uw)*3);bottom:calc(var(--uw)*3);z-index:2;padding:calc(var(--uw)*2.5);border:1px solid rgba(255,255,255,.2);border-radius:calc(var(--uw)*3);background:rgba(0,0,0,.58);text-align:left}
 .how-catch{position:static;text-align:left;color:#fff;font-weight:900;font-style:italic;font-size:clamp(22px,calc(var(--uw)*7),32px);line-height:1.2;letter-spacing:.04em;text-shadow:0 1px 4px rgba(0,0,0,.6);padding-bottom:calc(var(--uw)*1.4);background:linear-gradient(90deg,rgba(124,196,72,0),#7CC448 15%,#C6E86E 70%,rgba(198,232,110,0)) left bottom/100% 3px no-repeat}
@@ -269,7 +269,7 @@ section.price{min-height:100svh;justify-content:space-between;padding:calc(var(-
   .cmp td{font-size:calc(var(--u)*5.5)}
   .cmp td.x{font-size:calc(var(--u)*6.4)}
   .cmp-note{font-size:max(10px,calc(var(--u)*3))}
-  .how-ph{min-height:calc(var(--uw)*50)}
+  .how-ph{min-height:0}
 }
 
 @media (max-width:767px) and (orientation:portrait) and (max-height:843px){
@@ -286,7 +286,7 @@ section.price{min-height:100svh;justify-content:space-between;padding:calc(var(-
   .cmp td{font-size:calc(var(--uw)*5.5)}
   .cmp td.x{font-size:calc(var(--uw)*6.4)}
   .cmp-note{margin-top:calc(var(--uw)*.5)}
-  .how-ph{min-height:calc(var(--uw)*50)}
+  .how-ph{min-height:0}
 
   .feat{padding-top:calc(var(--uw)*1)}
   .rizap{font-size:calc(var(--u)*3.8);padding:calc(var(--uw)*.7) calc(var(--uw)*4);margin-bottom:calc(var(--uw)*1.5)}

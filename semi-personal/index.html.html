@@ -1,0 +1,882 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<base href="https://gym-xis.com/semi-personal/">
+<title>2027年1月リニューアルオープン｜最大3名の少人数制 セミパーソナルジム XIS 蕨東口店（JR蕨駅東口 徒歩5分）</title>
+<meta name="description" content="パーソナルジムでも、24時間ジムでもない。最大3名の少人数制セミパーソナルジムXISが2027年1月、蕨にリニューアルオープン。1回あたり3,900円（月6回プラン）。入会金0円・体験料0円。先着限定・最大45,200円相当の先行特典を公式LINEでご案内中。">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Zen+Kaku+Gothic+New:wght@500;700;900&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+@charset "UTF-8";
+/* =========================================================
+   XIS ティザーLP2（/semi-personal/）
+   元ティザーLPのデザイン（白 × 深緑 × ライム）を踏襲
+   文字・画像のサイズは画面幅を基準にし、短い画面では余白を調整する
+   ========================================================= */
+:root{
+  --ink:#141414; --text:#222; --muted:#6E6E6E; --line:#E4E4E2;
+  --g9:#17532F;  --g7:#1F4D32; --g5:#2E8B57; --g3:#7CC448; --g1:#EDF6EA; --g0:#F3F9F1;
+  --lime:#E7F90E; --lime-soft:#DDF5A6;
+  --line-green:#06C755;
+  --jp:"Zen Kaku Gothic New","Noto Sans JP",sans-serif;
+  --en:"Outfit","Noto Sans JP",sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:var(--jp);color:var(--text);background:#DCDCD9;line-height:1.6;letter-spacing:.03em;-webkit-font-smoothing:antialiased;font-feature-settings:"palt" 1}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+ul,ol{list-style:none}
+em{font-style:normal}
+.lp{max-width:480px;margin:0 auto;background:#fff;overflow:hidden;box-shadow:0 0 50px rgba(0,0,0,.12)}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ---------- セクション共通 ---------- */
+.sl{--uw:calc(min(100vw,480px)/100);--u:min(var(--uw),calc(100svh/240));
+  position:relative;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:center;
+  padding:calc(var(--u)*7) calc(var(--u)*5.5);text-align:center;overflow:hidden}
+.sl-bg{background:radial-gradient(60% 30% at 0% 0%,#E3F2DD 0%,rgba(227,242,221,0) 100%),radial-gradient(50% 25% at 100% 100%,#E3F2DD 0%,rgba(227,242,221,0) 100%),#fff}
+
+/* 見出し（元デザインのキッカー＋深緑見出し） */
+.kick{display:flex;align-items:center;justify-content:center;gap:calc(var(--u)*3.4);font-weight:700;color:var(--g7);letter-spacing:.16em;font-size:calc(var(--u)*3.5)}
+.kick::before,.kick::after{content:"";width:calc(var(--u)*11);height:1px;background:#3E6B4E}
+.h2{font-weight:900;color:var(--g9);font-size:calc(var(--u)*6.8);line-height:1.42;letter-spacing:.03em;margin-top:calc(var(--u)*2.4)}
+.mk{display:inline-block;padding:0 calc(var(--u)*1.2);background:linear-gradient(90deg,rgba(221,245,166,0),var(--lime-soft) 8%,var(--lime-soft) 92%,rgba(221,245,166,0)) left 0 bottom .06em/100% .42em no-repeat}
+.slash{font-weight:700;color:var(--g9);letter-spacing:.12em}
+
+/* LINEボタン（元デザイン） */
+.btn{display:flex;align-items:center;justify-content:center;gap:calc(var(--u)*3);width:100%;min-height:max(56px,calc(var(--u)*14));border-radius:999px;color:#fff;font-weight:900;font-size:calc(var(--u)*4.6);letter-spacing:.08em;position:relative;
+  background:linear-gradient(180deg,#5CC243 0%,#2E9E34 55%,#1F8A2C 100%);box-shadow:0 calc(var(--u)*1.1) 0 #13651F,inset 0 2px 0 rgba(255,255,255,.35);transition:transform .12s,box-shadow .12s}
+.btn:active{transform:translateY(3px);box-shadow:0 2px 0 #13651F}
+.btn .ico{flex:none;width:calc(var(--u)*10.5);height:calc(var(--u)*7.4);border-radius:50%;background:#fff;color:#1F8A2C;font-family:var(--en);font-size:calc(var(--u)*2.7);font-weight:900;display:grid;place-items:center;letter-spacing:0;position:relative}
+.btn::after{content:"";position:absolute;right:calc(var(--u)*6);top:50%;width:calc(var(--u)*2.2);height:calc(var(--u)*2.2);margin-top:calc(var(--u)*-1.2);border-top:2.5px solid #fff;border-right:2.5px solid #fff;transform:rotate(45deg)}
+.btn-note{font-weight:700;font-size:calc(var(--u)*3.2);line-height:1.6;margin-top:calc(var(--u)*3);color:var(--text);letter-spacing:.05em}
+.btn-note.lines{display:flex;align-items:center;gap:calc(var(--u)*3);justify-content:center}
+.btn-note.lines::before,.btn-note.lines::after{content:"";flex:1;height:1px;background:#9BB8A3;max-width:calc(var(--u)*14)}
+
+/* =========================================================
+   01 ファーストビュー
+   ========================================================= */
+.fv{background:#111;color:#fff;justify-content:flex-start;padding:0 calc(var(--u)*5) calc(var(--u)*3.6)}
+/* 上：ロゴ帯（写真に重ねない） */
+.fv-top{position:absolute;top:0;left:0;right:0;z-index:2;display:flex;justify-content:space-between;align-items:flex-start;padding:calc(var(--u)*3.4) 0 0 calc(var(--u)*5)}
+.fv-logo{width:calc(var(--u)*14);filter:drop-shadow(0 1px 6px rgba(0,0,0,.45))}
+.fv-badges{display:flex;flex-direction:column;align-items:flex-end;gap:calc(var(--u)*1.2)}
+.fv-badge{background:var(--lime);color:var(--ink);font-weight:900;font-size:calc(var(--u)*3.8);letter-spacing:.04em;line-height:1.3;padding:calc(var(--u)*.8) calc(var(--u)*3.6) calc(var(--u)*.8) calc(var(--u)*5.4);clip-path:polygon(calc(var(--u)*4.2) 0,100% 0,100% 100%,0 100%)}
+.fv-walk{background:rgba(20,20,20,.88);color:#fff;font-weight:700;font-size:calc(var(--u)*3.2);letter-spacing:.06em;line-height:1.3;padding:calc(var(--u)*.7) calc(var(--u)*3.6) calc(var(--u)*.7) calc(var(--u)*4.4);clip-path:polygon(calc(var(--u)*2.6) 0,100% 0,100% 100%,0 100%)}
+/* 背景はすべて写真：ぼかした同じ写真で全面を埋め、その上に写真全体（切らない）を横幅いっぱいに配置 */
+.fv{overflow:hidden}
+.fv-blur{position:absolute;inset:-6%;z-index:0;filter:blur(18px) brightness(.55) saturate(1.1)}
+.fv-blur img{width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+.fv-bg{position:absolute;top:0;left:50%;transform:translateX(-50%);z-index:0;width:calc(var(--uw)*100);aspect-ratio:958/1199;
+  -webkit-mask-image:linear-gradient(#000 0,#000 82%,transparent 100%);mask-image:linear-gradient(#000 0,#000 82%,transparent 100%)}
+.fv-bg>img{width:100%;height:100%;object-fit:contain}
+/* 顔のある上部は明るいまま、見出しが乗る位置から下だけ暗く */
+.fv-shade{position:absolute;inset:0;z-index:0;pointer-events:none;
+  background:linear-gradient(rgba(0,0,0,.38) 0,rgba(0,0,0,0) calc(var(--uw)*18),rgba(0,0,0,0) calc(var(--uw)*36),rgba(17,17,17,.6) calc(var(--uw)*56),rgba(17,17,17,.84) calc(var(--uw)*80),rgba(17,17,17,.9) 100%)}
+.fv>*:not(.fv-blur):not(.fv-bg):not(.fv-shade):not(.fv-top){position:relative;z-index:1}
+/* 顔の範囲は文字を置かない（写真上部 約52%） */
+.fv-space{flex:1 0 calc(var(--uw)*42)}
+.fv-copy{text-align:left}
+.fv-h{font-weight:900;font-size:calc(var(--u)*10.6);line-height:1.18;letter-spacing:.02em;text-shadow:0 2px 16px rgba(0,0,0,.55)}
+.fv-h em{color:var(--lime);white-space:nowrap}
+.fv-not{display:inline-block;margin-top:calc(var(--u)*1.6);font-weight:700;font-size:calc(var(--u)*4.9);letter-spacing:.04em;line-height:1.38;padding-bottom:calc(var(--u)*1);text-shadow:0 1px 10px rgba(0,0,0,.55);background:linear-gradient(90deg,var(--lime),rgba(231,249,14,.15)) left bottom/100% 2px no-repeat}
+.fv-cat{margin-top:calc(var(--u)*2.6);text-align:left;line-height:1.22;text-shadow:0 1px 10px rgba(0,0,0,.55)}
+.fv-cat span{display:block;font-weight:700;font-size:calc(var(--u)*4.6);letter-spacing:.06em}
+.fv-cat span b{font-family:var(--en);font-style:italic;font-weight:800;font-size:1.5em;color:var(--lime);margin:0 .06em;line-height:1}
+.fv-cat strong{display:block;font-weight:900;font-size:calc(var(--u)*6.6);letter-spacing:.03em;white-space:nowrap}
+.fv-cat strong i{font-style:normal;font-family:"Times New Roman",serif;font-weight:700;font-size:1.12em;margin-left:.25em;letter-spacing:.02em}
+.fv-catch{font-weight:900;font-size:calc(var(--u)*5.2);letter-spacing:.02em;margin-top:calc(var(--u)*1.4);color:#fff;white-space:nowrap;text-shadow:0 1px 8px rgba(0,0,0,.5)}
+.fv-catch span{background:linear-gradient(transparent 62%,rgba(231,249,14,.6) 62%,rgba(231,249,14,.6) 92%,transparent 92%)}
+.fv-info{display:grid;grid-template-columns:1.2fr 1px 1fr;align-items:center;gap:calc(var(--u)*3.4);margin-top:calc(var(--u)*2.8);padding-top:calc(var(--u)*2.8);border-top:1px solid rgba(255,255,255,.25)}
+.fv-info>i{align-self:stretch;background:rgba(255,255,255,.35)}
+.fv-pr small{display:block;font-weight:700;font-size:calc(var(--u)*4.2);letter-spacing:.06em;line-height:1.3}
+.fv-pr b{display:block;font-family:var(--en);font-style:italic;font-weight:800;font-size:calc(var(--u)*13.4);line-height:1;color:var(--lime);letter-spacing:-.02em;white-space:nowrap}
+.fv-pr b span{font-family:var(--jp);font-style:normal;font-size:.36em;color:#fff;margin-left:2px;letter-spacing:0}
+.fv-pr em{display:block;font-size:calc(var(--u)*3.3);opacity:.85;margin-top:calc(var(--u)*.6)}
+.fv-zero{display:flex;flex-direction:column;gap:calc(var(--u)*1.8)}
+.fv-zero p{display:flex;justify-content:space-between;align-items:baseline;font-weight:700;font-size:calc(var(--u)*4.3);letter-spacing:.04em;border-bottom:1px dashed rgba(255,255,255,.35);padding-bottom:calc(var(--u)*1.4);white-space:nowrap}
+.fv-zero p:last-child{border:0;padding-bottom:0}
+.fv-zero p b{font-family:var(--en);font-style:italic;font-weight:800;font-size:calc(var(--u)*9);line-height:1;color:var(--lime)}
+.fv-zero p b span{font-family:var(--jp);font-style:normal;font-size:.42em;color:#fff;margin-left:1px}
+.fv-gift{margin-top:calc(var(--u)*3.2);text-align:center;white-space:nowrap}
+.fv-gift small{display:inline-flex;align-items:center;gap:calc(var(--u)*2);font-weight:900;font-size:calc(var(--u)*4.4);letter-spacing:.06em;color:#fff}
+.fv-gift small b{background:var(--lime);color:var(--ink);font-weight:900;padding:calc(var(--u)*.4) calc(var(--u)*2.6);border-radius:999px;letter-spacing:.08em}
+.fv-gift p{font-weight:900;font-size:calc(var(--u)*4.8);line-height:1.15;letter-spacing:.02em;margin-top:calc(var(--u)*1.2);text-shadow:0 1px 10px rgba(0,0,0,.5)}
+.fv-gift p b{font-family:var(--en);font-style:italic;font-weight:800;font-size:1.6em;color:var(--lime);margin:0 .04em;vertical-align:-.1em;letter-spacing:-.02em}
+.fv .btn{margin-top:calc(var(--u)*3.2);font-size:calc(var(--u)*3.6);flex-wrap:nowrap;gap:0 calc(var(--u)*2);line-height:1.25;padding:calc(var(--u)*1.6) 0;white-space:nowrap}
+.fv .btn small{width:100%;text-align:center;font-size:calc(var(--u)*3.2);font-weight:700;opacity:.95;letter-spacing:.04em}
+.fv .btn-note{color:rgba(255,255,255,.85);margin-top:calc(var(--u)*2.4);font-size:calc(var(--u)*3.6)}
+
+/* =========================================================
+   02 新しいジムの仕組み
+   ========================================================= */
+.how{min-height:100svh;justify-content:flex-start;padding:calc(var(--u)*2) calc(var(--u)*5.5) 0}
+.how .h2{margin-top:calc(var(--u)*1.6)}
+.grow{flex:1 0 auto}
+.cmp{width:100%;border-collapse:separate;border-spacing:0;table-layout:fixed;margin-top:calc(var(--u)*3);background:#fff;border-radius:calc(var(--u)*3);box-shadow:0 calc(var(--u)*1) calc(var(--u)*5) rgba(23,83,47,.08)}
+.cmp th,.cmp td{vertical-align:middle;padding:calc(var(--u)*2.4) calc(var(--u)*.6);border-bottom:1px solid var(--line);line-height:1.3;text-align:center}
+.cmp tr:last-child th,.cmp tr:last-child td{border-bottom:0}
+.cmp col.c1{width:38%}
+.cmp col.c4{width:22%}
+.cmp thead th{font-weight:700;font-size:calc(var(--u)*3.6);color:var(--ink2,#444);color:var(--muted);padding-top:calc(var(--u)*3)}
+.cmp thead th.x{background:var(--g9);color:#fff;font-family:"Times New Roman",serif;font-size:calc(var(--u)*6.4);letter-spacing:.04em;border-radius:calc(var(--u)*3) calc(var(--u)*3) 0 0;position:relative}
+.cmp tbody th{text-align:left;padding-left:calc(var(--u)*3.6);font-weight:700;font-size:calc(var(--u)*4);color:var(--text)}
+.cmp td{font-size:calc(var(--u)*6);color:#555;font-weight:700}
+.cmp td.tri{color:#A7A7A0;font-size:calc(var(--u)*5)}
+.cmp td.no{color:#C4C4BE;font-size:calc(var(--u)*5.2)}
+.cmp td.x{background:var(--g1);color:var(--g5);font-size:calc(var(--u)*7.4);line-height:1}
+.cmp tbody tr:last-child td.x{border-radius:0 0 calc(var(--u)*3) calc(var(--u)*3)}
+.cmp-note{font-size:calc(var(--u)*3);color:var(--muted);margin-top:calc(var(--u)*1);text-align:left}
+.how-ph{flex:0 0 auto;position:relative;margin:calc(var(--u)*3) calc(var(--u)*-5.5) 0;height:auto;min-height:0;aspect-ratio:1203/955;overflow:hidden;background:var(--g0)}
+.how-ph img{width:100%;height:100%;object-fit:contain}
+.how-ph::before{content:"";position:absolute;inset:0 0 auto;height:22%;background:linear-gradient(#fff,rgba(255,255,255,0));z-index:1}
+.how-copy{position:absolute;left:calc(var(--uw)*3);right:calc(var(--uw)*3);bottom:calc(var(--uw)*3);z-index:2;padding:0;text-align:left}
+.how-catch{position:static;text-align:left;color:#fff;font-weight:900;font-style:italic;font-size:clamp(20px,calc(var(--uw)*6),29px);line-height:1.08;letter-spacing:.03em;text-shadow:0 2px 6px rgba(0,0,0,.9);padding-bottom:calc(var(--uw)*1.1);background:linear-gradient(90deg,rgba(124,196,72,0),#7CC448 15%,#C6E86E 70%,rgba(198,232,110,0)) left bottom/100% 3px no-repeat}
+.how-catch b{font-family:var(--en);font-weight:800;color:var(--lime);font-size:1.25em;margin:0 .04em}
+.how-txt{font-weight:700;font-size:clamp(10px,calc(var(--uw)*3),13px);line-height:1.25;color:#fff;margin-top:calc(var(--uw)*1);letter-spacing:.005em;text-shadow:0 1px 4px rgba(0,0,0,.95)}
+.how-txt b{color:var(--lime);background:none}
+
+/* =========================================================
+   03 XISの3つの特徴
+   ========================================================= */
+.feat{min-height:100svh;justify-content:flex-start;padding:calc(var(--u)*2) calc(var(--u)*5.5) 0}.feat .h2{font-size:calc(var(--u)*7.2);line-height:1.35}
+.rizap{display:inline-block;align-self:center;background:linear-gradient(90deg,#17532F,#2E8B57);color:#fff;font-weight:900;font-size:calc(var(--u)*4.4);letter-spacing:.06em;padding:calc(var(--u)*1.2) calc(var(--u)*6);clip-path:polygon(calc(var(--u)*2.4) 0,100% 0,calc(100% - calc(var(--u)*2.4)) 100%,0 100%);margin-bottom:calc(var(--u)*4)}
+.rizap b{color:var(--lime)}
+.fc-list{display:grid;grid-template-rows:repeat(3,minmax(0,1fr));flex:1 0 auto;gap:calc(var(--u)*3.2);margin-top:calc(var(--u)*5);text-align:left}
+.fc{display:grid;grid-template-columns:calc(var(--u)*23) minmax(0,1fr);gap:calc(var(--u)*2.8);align-items:center;background:linear-gradient(90deg,#fff,var(--g0));border-radius:calc(var(--u)*3.4);padding:calc(var(--u)*2.2) calc(var(--u)*3) calc(var(--u)*2.2) calc(var(--u)*2.2);box-shadow:0 calc(var(--u)*.6) calc(var(--u)*3) rgba(23,83,47,.08)}
+.fc-ph{position:relative;height:calc(var(--u)*29);border-radius:calc(var(--u)*2);overflow:hidden}
+.fc-ph img{width:100%;height:100%;object-fit:cover}
+.fc-ph.price{background:radial-gradient(circle at 50% 38%,rgba(231,249,14,.12),transparent 58%),linear-gradient(145deg,#17532F,#2E8B57);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(var(--u)*.7);padding:calc(var(--u)*1.6);text-align:center;line-height:1.1}
+.fc-ph.price small{font-weight:700;font-size:calc(var(--u)*3.6);letter-spacing:.08em}
+.fc-ph.price b{display:flex;align-items:baseline;justify-content:center;white-space:nowrap;font-family:var(--en);font-style:normal;font-weight:800;font-size:calc(var(--u)*5.8);line-height:1;color:var(--lime);letter-spacing:-.045em;margin:0;text-shadow:0 2px 6px rgba(0,0,0,.2)}
+.fc-ph.price b span{font-family:var(--jp);font-style:normal;font-size:.36em;color:#fff;margin-left:2px}
+.fc-ph.price em{font-size:calc(var(--u)*2.7);opacity:.9;margin:0;white-space:nowrap}
+.fc-n{display:flex;flex-direction:column;align-items:flex-start;gap:calc(var(--u)*1.2)}
+.fc-n span{flex:none;width:calc(var(--u)*9.2);height:calc(var(--u)*9.2);border-radius:50%;background:var(--lime-soft);color:var(--g9);font-family:var(--en);font-weight:800;font-size:calc(var(--u)*4.7);display:grid;place-items:center}
+.fc h3{white-space:nowrap;font-weight:900;color:var(--ink);font-size:calc(var(--u)*3.9);line-height:1.28;letter-spacing:.01em}
+.fc p{font-weight:700;font-size:calc(var(--u)*4.2);line-height:1.55;color:#333;margin-top:calc(var(--u)*1.5);letter-spacing:.01em}
+
+/* =========================================================
+   04 料金
+   ========================================================= */
+section.price{min-height:100svh;justify-content:space-between;padding:calc(var(--u)*2) calc(var(--u)*5.5)}
+.pr-hero{margin-top:calc(var(--u)*5);display:flex;align-items:center;justify-content:center;gap:calc(var(--u)*3)}
+.pr-hero .tag{flex:none;width:calc(var(--u)*21);height:calc(var(--u)*21);border-radius:50%;background:var(--g9);color:#fff;display:grid;place-content:center;font-weight:700;font-size:calc(var(--u)*4);line-height:1.25;letter-spacing:.04em}
+.pr-hero .tag b{font-family:var(--en);font-size:1.5em;color:var(--lime)}
+.pr-hero .amt{text-align:left;line-height:1}
+.pr-hero .amt small{display:block;font-weight:700;font-size:calc(var(--u)*4.4);color:var(--g9);letter-spacing:.08em}
+.pr-hero .amt b{font-family:var(--en);font-style:italic;font-weight:800;font-size:calc(var(--u)*17.5);color:var(--g9);letter-spacing:-.02em;white-space:nowrap}
+.pr-hero .amt b span{font-family:var(--jp);font-style:normal;font-size:.3em;margin-left:2px;letter-spacing:0}
+.plans{margin-top:calc(var(--u)*4.4);background:#fff;border-radius:calc(var(--u)*3);box-shadow:0 calc(var(--u)*1) calc(var(--u)*5) rgba(23,83,47,.08);overflow:hidden;text-align:left}
+.plans li{display:grid;grid-template-columns:1fr auto calc(var(--u)*19);align-items:center;gap:calc(var(--u)*2);padding:calc(var(--u)*3.8) calc(var(--u)*3.6);border-bottom:1px solid var(--line)}
+.plans li:last-child{border:0}
+.plans li.hd{background:var(--g9);color:#fff;font-weight:700;font-size:calc(var(--u)*3.6);padding-top:calc(var(--u)*2.4);padding-bottom:calc(var(--u)*2.4);letter-spacing:.08em}
+.plans li.hd span:nth-child(n+2){text-align:right}
+.plans .pn{font-weight:900;font-size:calc(var(--u)*5);white-space:nowrap;color:var(--ink)}
+.plans .pn i{font-style:normal;font-family:var(--en);font-weight:800;font-size:1.35em;margin:0 .05em}
+.plans .pm{font-family:var(--en);font-weight:700;font-size:calc(var(--u)*6.4);white-space:nowrap;color:var(--ink);text-align:right}
+.plans .pm span{font-family:var(--jp);font-size:.55em;margin-left:1px}
+.plans .pp{font-size:calc(var(--u)*3.8);font-weight:700;white-space:nowrap;color:var(--muted);text-align:right}
+.plans li.rec{background:var(--g1)}
+.plans li.rec .pn::after{content:"おすすめ";display:inline-block;margin-left:calc(var(--u)*1.6);background:var(--lime);color:var(--ink);font-size:calc(var(--u)*2.8);padding:0 calc(var(--u)*1.6);border-radius:999px;vertical-align:.25em;letter-spacing:.04em}
+.plans li.rec .pp{color:var(--g9)}
+.plans .tbd{font-family:var(--jp);font-size:calc(var(--u)*3.4);color:#B03A2E;border:1.5px dashed #B03A2E;border-radius:4px;padding:0 calc(var(--u)*1.4)}
+.zero{display:grid;grid-template-columns:1fr 1fr;gap:calc(var(--u)*2.6);margin-top:calc(var(--u)*4)}
+.zero p{white-space:nowrap;background:linear-gradient(180deg,#EDF6EA,#F3F9F1);border:1.5px solid #CFE5C8;border-radius:calc(var(--u)*2.6);padding:calc(var(--u)*3) 0;font-weight:900;color:var(--g9);font-size:calc(var(--u)*4.6);letter-spacing:.06em;line-height:1}
+.zero p b{font-family:var(--en);font-style:italic;font-weight:800;font-size:calc(var(--u)*8.8);margin-left:calc(var(--u)*1.4);vertical-align:-.08em}
+.zero p b span{font-family:var(--jp);font-style:normal;font-size:.45em;margin-left:1px}
+.pr-txt{font-weight:700;font-size:calc(var(--u)*4.8);line-height:1.7;margin-top:calc(var(--u)*4);letter-spacing:.06em}
+.pr-note{font-size:calc(var(--u)*3.6);color:var(--muted);margin-top:calc(var(--u)*1.4)}
+
+/* =========================================================
+   05 先行登録キャンペーン（元デザイン準拠）
+   ========================================================= */
+.cp{min-height:0;justify-content:flex-start;padding:calc(var(--u)*2) calc(var(--u)*5.5);background:linear-gradient(160deg,#F1F8EE 0%,#fff 45%,#EEF7EA 100%)}
+.cp-date{font-weight:900;color:var(--g7);font-size:calc(var(--u)*4.6);letter-spacing:.04em;margin-top:calc(var(--u)*4)}
+.cp-tag{display:inline-block;align-self:center;margin-top:calc(var(--u)*2.2);background:var(--lime);color:var(--g9);font-weight:900;font-size:calc(var(--u)*4.8);letter-spacing:.12em;padding:calc(var(--u)*.6) calc(var(--u)*7);clip-path:polygon(calc(var(--u)*2.4) 0,100% 0,calc(100% - calc(var(--u)*2.4)) 100%,0 100%)}
+.cp-amt{display:flex;align-items:center;justify-content:center;gap:calc(var(--u)*1.4);margin-top:calc(var(--u)*2.4);color:var(--g9);white-space:nowrap}
+.cp-amt .mx{flex:none;width:calc(var(--u)*11);height:calc(var(--u)*11);border-radius:50%;background:var(--g9);color:#fff;font-weight:900;font-size:calc(var(--u)*3.8);display:grid;place-items:center}
+.cp-amt b{font-family:var(--en);font-style:italic;font-weight:800;font-size:calc(var(--u)*15);line-height:1;letter-spacing:-.03em}
+.cp-amt span{font-weight:900;font-size:calc(var(--u)*5.6);align-self:flex-end;margin-bottom:calc(var(--u)*1.6)}
+.cp-h{display:inline-block;align-self:center;font-weight:900;font-style:italic;color:var(--g9);font-size:calc(var(--u)*10);line-height:1.15;letter-spacing:.02em;padding:0 calc(var(--u)*3);background:linear-gradient(90deg,rgba(221,245,166,0),var(--lime-soft) 10%,var(--lime-soft) 90%,rgba(221,245,166,0)) left 0 bottom .04em/100% .38em no-repeat}
+.cp-txt{font-weight:700;font-size:calc(var(--u)*3.6);line-height:1.65;margin-top:calc(var(--u)*2.6);color:#333}
+.merit{margin-top:calc(var(--u)*4.4);background:#fff;border-radius:calc(var(--u)*3.4);box-shadow:0 calc(var(--u)*1) calc(var(--u)*5) rgba(23,83,47,.1);padding:calc(var(--u)*4) calc(var(--u)*2) calc(var(--u)*4.4)}
+.merit h3{font-weight:900;color:var(--ink);font-size:calc(var(--u)*3.6);letter-spacing:.01em;white-space:nowrap}
+.merit h3::before{content:"＼ ";color:var(--g5)}
+.merit h3::after{content:" ／";color:var(--g5)}
+.merit h3 i{font-style:italic;font-family:var(--en);font-weight:800;font-size:1.9em;color:var(--g5);margin:0 .06em;vertical-align:-.12em;line-height:1}
+.merit ol{display:grid;grid-template-columns:repeat(3,1fr);margin-top:calc(var(--u)*3.6)}
+.merit li{padding:0 calc(var(--u)*1);font-weight:900;font-size:calc(var(--u)*3.35);line-height:1.5;color:var(--ink);letter-spacing:.02em}
+.merit li+li{border-left:1px solid var(--line)}
+.merit li span{display:grid;place-items:center;width:calc(var(--u)*12);height:calc(var(--u)*12);margin:0 auto calc(var(--u)*2.2);border-radius:50%;background:var(--g1);color:var(--g9);font-family:var(--en);font-style:italic;font-weight:800;font-size:calc(var(--u)*5)}
+.merit li em{background:linear-gradient(transparent 60%,var(--lime-soft) 60%)}
+.cp-ok{font-weight:700;font-size:calc(var(--u)*3.5);line-height:1.65;margin:calc(var(--u)*4.4) 0 calc(var(--u)*3.6);color:#333}
+.cp .btn{font-size:calc(var(--u)*3.8);letter-spacing:.02em;gap:calc(var(--u)*1.8);white-space:nowrap;padding-left:calc(var(--u)*2);padding-right:calc(var(--u)*10)}
+
+/* =========================================================
+   06 店舗・アクセス
+   ========================================================= */
+.acc{min-height:100svh;justify-content:center;background:#F4F4F2}
+.acc-name{margin-top:calc(var(--u)*3.2)}
+.acc-name small{display:block;font-weight:700;font-size:calc(var(--u)*3.3);color:var(--muted);letter-spacing:.1em}
+.acc-name b{display:block;font-weight:900;font-size:calc(var(--u)*6.2);color:var(--ink);letter-spacing:.04em;line-height:1.4}
+.acc-open{display:flex;justify-content:center;gap:calc(var(--u)*1.6);margin-top:calc(var(--u)*2.6)}
+.acc-open span{font-weight:700;font-size:calc(var(--u)*3.2);padding:calc(var(--u)*.8) calc(var(--u)*3);background:var(--ink);color:#fff}
+.acc-open span+span{background:var(--g9)}
+.acc-dl{margin-top:calc(var(--u)*4);background:#fff;border-radius:calc(var(--u)*2.6);text-align:left;overflow:hidden}
+.acc-dl div{display:grid;grid-template-columns:calc(var(--u)*20) 1fr;border-bottom:1px solid var(--line)}
+.acc-dl div:last-child{border:0}
+.acc-dl dt{font-size:calc(var(--u)*3.1);font-weight:700;padding:calc(var(--u)*2.4) calc(var(--u)*3);color:var(--ink)}
+.acc-dl dd{font-size:calc(var(--u)*3.3);padding:calc(var(--u)*2.4) calc(var(--u)*3) calc(var(--u)*2.4) 0;line-height:1.55}
+.acc-dl dd b{color:var(--g9)}
+.map{margin-top:calc(var(--u)*3.4);height:calc(var(--u)*40);border-radius:calc(var(--u)*2.6);overflow:hidden;background:#E8E8E4}
+.map iframe{width:100%;height:100%;border:0;display:block}
+.acc{padding-top:calc(var(--u)*4)}
+.acc .btn{margin-top:calc(var(--u)*5);font-size:calc(var(--u)*3.8);letter-spacing:.02em;gap:calc(var(--u)*1.8);white-space:nowrap;padding-left:calc(var(--u)*2);padding-right:calc(var(--u)*10)}
+
+/* ---------- フッター ---------- */
+.ft{background:var(--ink);color:rgba(255,255,255,.6);text-align:center;padding:34px 20px calc(100px + env(safe-area-inset-bottom));font-size:11px;letter-spacing:.06em}
+.ft img{width:140px;margin:0 auto 14px}
+.ft a{text-decoration:underline;text-underline-offset:3px}
+
+/* ---------- 追従ボタン ---------- */
+.fixed-cta{position:fixed;left:50%;bottom:0;transform:translate(-50%,110%);width:100%;max-width:480px;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:rgba(255,255,255,.94);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-top:1px solid var(--line);z-index:60;transition:transform .3s}
+.fixed-cta.show{transform:translate(-50%,0)}
+.fixed-cta .btn{--u:3.9px;min-height:60px;flex-wrap:wrap;gap:0 12px;font-size:16px;line-height:1.25;padding:6px calc(var(--u)*5) 6px 0}
+.fixed-cta .btn::after{right:calc(var(--u)*2)}
+@media (min-width:480px){.fixed-cta .btn{--u:4.8px}}
+@media (max-width:360px){.fixed-cta .btn{font-size:15px}}
+.fixed-cta .btn small{width:100%;text-align:center;font-size:10.5px;font-weight:700;opacity:.92;letter-spacing:.04em}
+.fixed-cta .btn .ico{width:38px;height:26px;font-size:9.5px}
+
+/* Mobile portrait: keep text width-based and compact spacing on shorter screens. */
+@media (max-width:767px) and (orientation:portrait){
+  .sl{--u:min(var(--uw),3.8px)}
+  .how{padding-top:calc(var(--u)*1.5)}
+  .how .h2{font-size:calc(var(--u)*5.4);line-height:1.25;margin-top:calc(var(--u)*1)}
+  .cmp{margin-top:calc(var(--u)*2)}
+  .cmp col.c1{width:43%}
+  .cmp col.c4{width:20%}
+  .cmp th,.cmp td{padding-top:calc(var(--u)*1.8);padding-bottom:calc(var(--u)*1.8)}
+  .cmp thead th{font-size:max(10px,calc(var(--u)*2.6));padding-left:0;padding-right:0}
+  .cmp thead th:nth-child(2),.cmp thead th:nth-child(3){white-space:nowrap}
+  .cmp tbody th{font-size:max(11px,calc(var(--u)*3.5));padding-left:calc(var(--u)*1.5)}
+  .cmp td{font-size:calc(var(--u)*5.5)}
+  .cmp td.x{font-size:calc(var(--u)*6.4)}
+  .cmp-note{font-size:max(10px,calc(var(--u)*3))}
+  .how-ph{min-height:0}
+}
+
+@media (max-width:767px) and (orientation:portrait) and (max-height:843px){
+  .fv-space{flex-basis:calc(var(--uw)*32)}
+  .fv{padding-bottom:calc(var(--uw)*2.8)}
+  .fv .btn{margin-top:calc(var(--uw)*2.4)}
+
+  .how{padding:calc(var(--uw)*1) calc(var(--u)*5.5) calc(var(--uw)*2)}
+  .how .h2{font-size:calc(var(--uw)*5.2);line-height:1.25;margin-top:calc(var(--uw)*1)}
+  .cmp{margin-top:calc(var(--uw)*1.5)}
+  .cmp th,.cmp td{padding-top:calc(var(--uw)*1);padding-bottom:calc(var(--uw)*1)}
+  .cmp thead th{padding-top:calc(var(--uw)*1.2)}
+  .cmp tbody th{font-size:max(11px,calc(var(--u)*3.5));padding-left:calc(var(--uw)*1.5)}
+  .cmp td{font-size:calc(var(--uw)*5.5)}
+  .cmp td.x{font-size:calc(var(--uw)*6.4)}
+  .cmp-note{margin-top:calc(var(--uw)*.5)}
+  .how-ph{min-height:0}
+
+  .feat{padding-top:calc(var(--uw)*1)}
+  .rizap{font-size:calc(var(--u)*3.8);padding:calc(var(--uw)*.7) calc(var(--uw)*4);margin-bottom:calc(var(--uw)*1.5)}
+  .feat .h2{font-size:calc(var(--uw)*6.4);margin-top:calc(var(--uw)*1.2)}
+  .fc-list{flex:1 1 0%;min-height:0;gap:calc(var(--uw)*1.5);margin-top:calc(var(--uw)*2)}
+  .fc{grid-template-columns:calc(var(--uw)*19) minmax(0,1fr);gap:calc(var(--uw)*1.5);padding:calc(var(--uw)*1) calc(var(--uw)*1.5);min-height:0}
+  .fc-ph{height:calc(var(--uw)*22)}
+  .fc-n{gap:calc(var(--uw)*.6)}
+  .fc-n span{width:calc(var(--uw)*7.5);height:calc(var(--uw)*7.5)}
+  .fc h3{font-size:max(11px,calc(var(--u)*3.5));white-space:normal}
+  .fc p{font-size:max(12px,calc(var(--u)*3.8));line-height:1.4;margin-top:calc(var(--uw)*.7)}
+
+  section.price{padding-top:calc(var(--uw)*1)}
+  .pr-hero{margin-top:calc(var(--uw)*2)}
+  .pr-hero .tag{width:calc(var(--uw)*18);height:calc(var(--uw)*18)}
+  .pr-hero .amt b{font-size:calc(var(--uw)*15)}
+  .plans{margin-top:calc(var(--uw)*2)}
+  .plans li{padding-top:calc(var(--uw)*2.5);padding-bottom:calc(var(--uw)*2.5)}
+  .plans li.hd{font-size:max(11px,calc(var(--u)*3.4));padding-top:calc(var(--uw)*1.8);padding-bottom:calc(var(--uw)*1.8)}
+  .zero{margin-top:calc(var(--uw)*2)}
+  .pr-txt{font-size:max(13px,calc(var(--u)*4.5));line-height:1.4;margin-top:calc(var(--uw)*2)}
+  .pr-note{font-size:max(10px,calc(var(--u)*3));margin-top:calc(var(--uw)*1)}
+
+  .cp-date{font-size:max(14px,calc(var(--u)*4.2));margin-top:calc(var(--uw)*2)}
+  .cp-tag{font-size:max(15px,calc(var(--u)*4.4));margin-top:calc(var(--uw)*1)}
+  .cp-amt{margin-top:calc(var(--uw)*1)}
+  .cp-txt{font-size:max(12px,calc(var(--u)*3.4));margin-top:calc(var(--uw)*1)}
+  .merit{margin-top:calc(var(--uw)*2);padding:calc(var(--uw)*2)}
+  .merit h3{font-size:max(12px,calc(var(--u)*3.6))}
+  .merit ol{margin-top:calc(var(--uw)*2)}
+  .merit li{font-size:max(11.5px,calc(var(--u)*3.2))}
+  .merit li span{width:calc(var(--uw)*9);height:calc(var(--uw)*9);margin-bottom:calc(var(--uw)*1)}
+  .cp-ok{font-size:max(12px,calc(var(--u)*3.3));margin:calc(var(--uw)*2) 0}
+
+  .acc{padding-top:calc(var(--uw)*2)}
+  .acc-name{margin-top:calc(var(--uw)*2)}
+  .acc-name b{font-size:calc(var(--uw)*5.5)}
+  .acc-open{gap:calc(var(--uw)*.7);margin-top:calc(var(--uw)*1.5)}
+  .acc-open span{font-size:max(9.5px,calc(var(--u)*2.8));padding:calc(var(--uw)*.5) calc(var(--uw)*1.2);white-space:nowrap}
+  .acc-dl{margin-top:calc(var(--uw)*2)}
+  .acc-dl div{grid-template-columns:calc(var(--uw)*21) 1fr}
+  .acc-dl dt{font-size:max(11px,calc(var(--u)*3.1));padding-top:calc(var(--uw)*1.5);padding-bottom:calc(var(--uw)*1.5)}
+  .acc-dl dd{font-size:max(12px,calc(var(--u)*3.2));padding-top:calc(var(--uw)*1.5);padding-bottom:calc(var(--uw)*1.5)}
+  .map{height:calc(var(--uw)*28)}
+  .acc .btn{margin-top:calc(var(--uw)*2)}
+
+}
+
+@media (max-width:767px) and (orientation:portrait) and (max-height:640px){
+  .acc{padding-top:0}
+  .acc-name{margin-top:calc(var(--uw)*1.5)}
+  .acc-open{margin-top:calc(var(--uw)*1)}
+  .acc-dl{margin-top:calc(var(--uw)*1.5)}
+  .acc-dl dt,.acc-dl dd{padding-top:calc(var(--uw)*1.2);padding-bottom:calc(var(--uw)*1.2)}
+  .map{margin-top:calc(var(--uw)*1);height:calc(var(--uw)*40)}
+}
+
+@media (max-width:767px) and (orientation:portrait) and (max-height:580px){
+  .acc .btn{display:none}
+}
+
+</style>
+<!-- 計測：LINEクリック＝CompleteRegistration（IDは js/tracking-teaser.js で設定） -->
+<script>
+/* =========================================================
+   計測設定（ティザーLP専用）
+   ---------------------------------------------------------
+   本番LP（js/tracking.js → Lead）とはイベントを分けています。
+   ・LINEボタンクリック → CompleteRegistration（LINE先行登録）
+   ・広告の最適化目標は「登録完了（CompleteRegistration）」に設定
+   ※ IDが空のままなら何も送信しません（試作中は空でOK）
+   ========================================================= */
+var META_PIXEL_ID = "957511273963780";      // 例: "123456789012345"（本番LPと同じピクセルでOK）
+var GA4_ID        = "";      // 例: "G-XXXXXXXXXX"
+var CAPI_ENDPOINT = "";      // コンバージョンAPI中継先（サーバー側を用意した場合のみ）
+
+var LINE_EVENT = "LINEClick";
+
+/* ---------- Meta Pixel 基本コード ---------- */
+if (META_PIXEL_ID) {
+  !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+  n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+  n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+  t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+  document,'script','https://connect.facebook.net/en_US/fbevents.js');
+  fbq('init', META_PIXEL_ID);
+  fbq('track', 'PageView', { page_type: "teaser" });
+}
+
+/* ---------- GA4 ---------- */
+if (GA4_ID) {
+  var g = document.createElement("script");
+  g.async = true; g.src = "https://www.googletagmanager.com/gtag/js?id=" + GA4_ID;
+  document.head.appendChild(g);
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = function(){ dataLayer.push(arguments); };
+  gtag("js", new Date()); gtag("config", GA4_ID);
+}
+
+/* ---------- LINEボタンのクリック計測 ---------- */
+function xisTrackLine(position) {
+  var eventId = "teaser_" + Date.now() + "_" + Math.random().toString(36).slice(2, 8);
+  var params = { content_name: "LINE先行登録（ティザー）", button_position: position };
+
+  if (window.fbq) fbq("trackCustom", LINE_EVENT, params, { eventID: eventId });
+  if (window.gtag) gtag("event", "teaser_line_click", { button_position: position });
+
+  if (CAPI_ENDPOINT) {
+    var body = JSON.stringify({
+      event_name: LINE_EVENT, event_id: eventId,
+      event_source_url: location.href, button_position: position,
+      fbp: (document.cookie.match(/_fbp=([^;]+)/) || [])[1] || null,
+      fbc: (document.cookie.match(/_fbc=([^;]+)/) || [])[1] || null
+    });
+    if (navigator.sendBeacon) navigator.sendBeacon(CAPI_ENDPOINT, body);
+    else fetch(CAPI_ENDPOINT, { method: "POST", body: body, keepalive: true });
+  }
+}
+
+document.addEventListener("click", function (e) {
+  var a = e.target.closest && e.target.closest(".js-line");
+  if (a) xisTrackLine(a.getAttribute("data-cta") || "unknown");
+}, true);
+
+</script>
+<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=957511273963780&ev=PageView&noscript=1"/></noscript>
+</head>
+
+<body>
+<div class="lp">
+<main>
+
+  <!-- ===== SECTION 01 ファーストビュー ===== -->
+  <section class="sl fv" data-screen-label="01 ファーストビュー">
+
+    <div class="fv-top">
+      <img class="fv-logo" src="logo-xis-white.png" alt="XIS">
+      <div class="fv-badges">
+        <p class="fv-badge">2027年1月 リニューアルオープン</p>
+        <p class="fv-walk">JR蕨駅東口 徒歩5分</p>
+      </div>
+    </div>
+
+    <div class="fv-blur" aria-hidden="true"><img src="p1-squat.jpg" alt=""></div>
+    <div class="fv-bg"><img src="p1-squat.jpg" alt="トレーナーと一緒に笑顔でスクワットをする女性" width="958" height="1199" fetchpriority="high"></div>
+    <div class="fv-shade" aria-hidden="true"></div>
+    <div class="fv-space" aria-hidden="true"></div>
+
+    <div class="fv-copy">
+      <h1 class="fv-h">蕨に、新しい<br><em>ジムの選択肢。</em></h1>
+      <p class="fv-not">パーソナルジムでも、<br>24時間ジムでもない。</p>
+    </div>
+    <p class="fv-cat"><span>最大<b>3</b>名の少人数制</span><strong>セミパーソナルジム<i>XIS</i></strong></p>
+    <p class="fv-catch"><span>無理なく通えて、しっかり変われる。</span></p>
+
+    <div class="fv-info">
+      <div class="fv-pr">
+        <small>1回あたり</small>
+        <b>3,900<span>円</span></b>
+        <em>※月6回プランの場合</em>
+      </div>
+      <i></i>
+      <div class="fv-zero">
+        <p>入会金<b>0<span>円</span></b></p>
+        <p>体験料<b>0<span>円</span></b></p>
+      </div>
+    </div>
+
+    <div class="fv-gift">
+      <small><b>先着限定</b>リニューアルオープン記念</small>
+      <p>最大<b>45,200</b>円相当の先行特典</p>
+    </div>
+
+    <a class="btn js-line" data-cta="fv" href="https://lin.ee/ZtVk7vW" target="_blank" rel="noopener"><span class="ico">LINE</span>LINEで限定特典の案内を受け取る</a>
+  </section>
+
+  <!-- ===== SECTION 02 新しいジムの仕組み ===== -->
+  <section class="sl sl-bg how with-bar" id="how" data-screen-label="02 新しいジムの仕組み">
+    <p class="kick">新しいジムの仕組み</p>
+    <h2 class="h2">パーソナルジムと24時間ジムの<br><span class="mk">いいとこ取り。</span></h2>
+
+    <table class="cmp">
+      <colgroup><col class="c1"><col><col><col class="c4"></colgroup>
+      <thead><tr><th></th><th>パーソナル<br>ジム</th><th>24時間<br>ジム</th><th class="x">XIS</th></tr></thead>
+      <tbody>
+        <tr><th>通いやすい価格</th><td class="tri">△</td><td>◎</td><td class="x">◎</td></tr>
+        <tr><th>毎回トレーナー指導</th><td>◎</td><td class="no">×</td><td class="x">◎</td></tr>
+        <tr><th>個別メニュー</th><td>◎</td><td class="no">×</td><td class="x">◎</td></tr>
+        <tr><th>トレーニングの相談</th><td>◎</td><td class="tri">△</td><td class="x">◎</td></tr>
+        <tr><th>初心者へのサポート</th><td>◎</td><td class="tri">△</td><td class="x">◎</td></tr>
+      </tbody>
+    </table>
+    <p class="cmp-note">※一般的なパーソナルジム・24時間ジムの形態と<br>比較した当社の考えです。</p>
+
+    <div class="how-ph grow">
+      <img src="p4-plank.jpg" alt="トレーナーと並んで笑顔でプランクをする女性" width="1203" height="955" loading="lazy">
+      <div class="how-copy">
+        <p class="how-catch"><b>3</b>人いても、<br>メニューは<b>3</b>人分。</p>
+        <p class="how-txt">最大3名の少人数制だからこそ、<b>通いやすい価格で</b><br>一人ひとりに合ったトレーニング指導を受けられます。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SECTION 03 XISの3つの特徴 ===== -->
+  <section class="sl feat with-bar" id="feature" data-screen-label="03 XISの3つの特徴">
+    <p class="rizap">在籍トレーナー全員が<b>元RIZAP出身</b></p>
+    <p class="kick">XISの3つの特徴</p>
+    <h2 class="h2">ここなら、<br><span class="mk">私も変われるかも。</span></h2>
+
+    <div class="fc-list">
+      <article class="fc">
+        <div class="fc-ph"><img src="p2-ball.jpg" alt="トレーナーがフォームを確認しながら指導する様子" width="949" height="1210" loading="lazy" style="object-position:40% 18%"></div>
+        <div>
+          <div class="fc-n"><span>01</span><h3>毎回プロのトレーナーが指導</h3></div>
+          <p style="font-size:13px">何を、何kg、何回やればいいのか。<br>もう一人で悩む必要はありません。</p>
+        </div>
+      </article>
+      <article class="fc">
+        <div class="fc-ph"><img src="p3-fist.jpg" alt="トレーニング後にトレーナーとグータッチする女性" width="931" height="1234" loading="lazy" style="object-position:62% 24%"></div>
+        <div>
+          <div class="fc-n"><span>02</span><h3>あなたに合ったトレーニング</h3></div>
+          <p style="font-size:12px">体力や目的に合わせた個別メニュー。<br>運動初心者でも安心して始められます。</p>
+        </div>
+      </article>
+      <article class="fc">
+        <div class="fc-ph price"><small>1回あたり</small><b>3,900<span>円</span></b><em>※月6回プランの場合</em></div>
+        <div>
+          <div class="fc-n"><span>03</span><h3>無理なく続けられる価格</h3></div>
+          <p style="font-size:13px">1回あたり3,900円。通いやすい価格で、<br>プロの指導を受けられます。</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ===== SECTION 04 料金 ===== -->
+  <section class="sl sl-bg price with-bar" id="price" data-screen-label="04 料金">
+    <p class="kick">料金</p>
+    <h2 class="h2">無理なく通えて、<br><span class="mk">しっかり変われる。</span></h2>
+
+    <div class="pr-hero">
+      <p class="tag"><span>月<b>6</b>回</span>プラン</p>
+      <p class="amt"><small>1回あたり</small><b>3,900<span>円</span></b></p>
+    </div>
+
+    <ul class="plans">
+      <li class="hd"><span>プラン</span><span>月額料金</span><span>1回あたり</span></li>
+      
+      <li><p class="pn">月<i>2</i>回</p><p class="pm">9,800<span>円</span></p><p class="pp">4,900円</p></li>
+      <li><p class="pn">月<i>4</i>回</p><p class="pm">17,600<span>円</span></p><p class="pp">4,400円</p></li>
+      <li class="rec"><p class="pn">月<i>6</i>回</p><p class="pm">23,400<span>円</span></p><p class="pp">3,900円</p></li>
+      <li><p class="pn">月<i>8</i>回</p><p class="pm">29,800<span>円</span></p><p class="pp">3,725円</p></li>
+    </ul>
+
+    <div class="zero">
+      <p>入会金<b>0<span>円</span></b></p>
+      <p>無料体験<b>0<span>円</span></b></p>
+    </div>
+    <p class="pr-txt">ライフスタイルに合わせて、<br>通う回数をお選びいただけます。</p>
+    <p class="pr-note">※表示価格はすべて税込です。</p>
+  </section>
+
+  <!-- ===== SECTION 05 先行登録キャンペーン ===== -->
+  <section class="sl cp" id="campaign" data-screen-label="05 先行登録キャンペーン">
+    <p class="kick">先行登録キャンペーン</p>
+    <p class="cp-date">2027年1月 リニューアルオープン記念</p>
+    <p class="cp-tag">＼ 先着限定 ／</p>
+    <p class="cp-amt"><span class="mx">最大</span><b>45,200</b><span>円相当の</span></p>
+    <h2 class="cp-h">オープン特典！</h2>
+    <p class="cp-txt">LINE先行登録者限定で、<br>特別なキャンペーンをご用意しました。</p>
+
+    <div class="merit">
+      <h3>LINE登録で受け取れる<i>3</i>つのメリット</h3>
+      <ol>
+        <li><span>01</span>オープン限定<br>特典の<em>先行案内</em></li>
+        <li><span>02</span>無料体験の<br><em>優先予約</em></li>
+        <li><span>03</span>リニューアル<br>情報の<em>先行案内</em></li>
+      </ol>
+    </div>
+
+    <p class="cp-ok">通うかどうかは、詳細を見てから<br>決めていただいて大丈夫です。</p>
+    <a class="btn js-line" data-cta="campaign" href="https://lin.ee/ZtVk7vW" target="_blank" rel="noopener"><span class="ico">LINE</span>LINEで限定特典の案内を受け取る</a>
+    
+  </section>
+
+  <!-- ===== SECTION 06 店舗・アクセス ===== -->
+  <section class="sl acc" id="access" data-screen-label="06 店舗・アクセス">
+    <p class="kick">店舗・アクセス</p>
+    <h2 class="acc-name"><small>セミパーソナルジム</small><b>XIS（エクシス）蕨東口店</b></h2>
+    <p class="acc-open"><span>JR蕨駅東口 徒歩5分</span><span>2027年1月 リニューアルオープン</span></p>
+
+    <dl class="acc-dl">
+      <div><dt>所在地</dt><dd>〒335-0002 埼玉県蕨市塚越2丁目10-15<br>第二司ビル 1F</dd></div>
+      <div><dt>目印</dt><dd><b>焼肉きんぐ 蕨店</b>のお隣です</dd></div>
+      <div><dt>アクセス</dt><dd>JR蕨駅 東口から<b>徒歩5分</b></dd></div>
+      <div><dt>駐車場</dt><dd><b>2台</b>（屋根付き）</dd></div>
+      <div><dt>駐輪場</dt><dd>駐輪スペース<b>あり</b></dd></div>
+    </dl>
+
+    <div class="map grow"><iframe title="XIS 蕨東口店 地図" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+      src="https://www.google.com/maps?q=%E3%82%BB%E3%83%9F%E3%83%91%E3%83%BC%E3%82%BD%E3%83%8A%E3%83%AB%E3%82%B8%E3%83%A0%20XIS%EF%BC%88%E3%82%A8%E3%82%AF%E3%82%B7%E3%82%B9%EF%BC%89%20%E8%95%A8%E5%BA%97%20%E5%9F%BC%E7%8E%89%E7%9C%8C%E8%95%A8%E5%B8%82%E5%A1%9A%E8%B6%8A2%E4%B8%81%E7%9B%AE10-15&ll=35.8259129,139.6971833&z=16&hl=ja&output=embed"></iframe></div>
+
+    <a class="btn js-line" data-cta="access" href="https://lin.ee/ZtVk7vW" target="_blank" rel="noopener"><span class="ico">LINE</span>LINEで限定特典の案内を受け取る</a>
+  </section>
+
+</main>
+
+<footer class="ft">
+  <img src="logo-xis-kana-white.png" alt="XIS エクシス">
+  <p><a href="privacy.html">プライバシーポリシー</a></p>
+</footer>
+</div>
+
+<div class="fixed-cta" id="fixedCta">
+  <a class="btn js-line" data-cta="fixed" href="https://lin.ee/ZtVk7vW" target="_blank" rel="noopener"><span class="ico">LINE</span>LINEで限定特典の案内を受け取る<small>最大45,200円相当の先行特典をご案内</small></a>
+</div>
+
+<script>
+/* 追従LINEボタン */
+(function fixedCta() {
+  var bar = document.getElementById("fixedCta");
+  var fvBtn = document.querySelector('[data-cta="fv"]');
+  var inline = Array.prototype.slice.call(document.querySelectorAll('.js-line:not([data-cta="fixed"])'));
+  if (!bar || !fvBtn) return;
+  function onScroll() {
+    var past = fvBtn.getBoundingClientRect().bottom < 0;
+    var h = window.innerHeight;
+    var overlap = inline.some(function (b) { var r = b.getBoundingClientRect(); return r.top < h && r.bottom > 0; });
+    bar.classList.toggle("show", past && !overlap);
+  }
+  window.addEventListener("scroll", onScroll, { passive: true });
+  window.addEventListener("resize", onScroll);
+  onScroll();
+})();
+
+</script>
+<style id="xis-editor-style">
+#xis-editor-toggle,#xis-editor-panel{font:14px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:normal}
+#xis-editor-toggle{position:fixed;right:12px;top:max(12px,env(safe-area-inset-top));z-index:10001;border:0;border-radius:999px;background:#17532F;color:#fff;padding:11px 16px;font-weight:700;box-shadow:0 3px 14px #0004}
+#xis-editor-panel{display:none;position:fixed;z-index:10000;left:50%;bottom:max(12px,env(safe-area-inset-bottom));transform:translateX(-50%);width:min(460px,calc(100vw - 24px));max-height:min(54vh,420px);overflow:auto;padding:14px;border:1px solid #d5e4d3;border-radius:16px;background:#fff;color:#222;box-shadow:0 8px 32px #0004}
+body.xis-editor-open #xis-editor-panel{display:block}
+body.xis-editor-open.xis-editor-panel-hidden #xis-editor-panel{display:none}
+#xis-editor-panel *{box-sizing:border-box}
+.xis-editor-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px}
+.xis-editor-head strong{font-size:16px}
+.xis-editor-head button,.xis-editor-actions button{border:0;border-radius:8px;padding:8px 11px;background:#17532F;color:#fff;font-weight:700}
+.xis-editor-help{font-size:12px;color:#555;margin:0 0 10px}
+.xis-editor-status{font-size:12px;font-weight:700;color:#17532F;margin:0 0 10px;overflow-wrap:anywhere}
+.xis-editor-control{display:grid;grid-template-columns:92px 1fr 54px;align-items:center;gap:8px;margin:8px 0;font-size:12px}
+.xis-editor-control input[type="range"]{width:100%;accent-color:#17532F}
+.xis-editor-control output{text-align:right;font-variant-numeric:tabular-nums}
+.xis-editor-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.xis-editor-actions .secondary{background:#edf6ea;color:#17532F}
+.xis-editor-separator{height:1px;background:#e4e4e2;margin:10px 0}
+.xis-editor-selected{outline:2px solid #06C755!important;outline-offset:2px;cursor:move}
+body.xis-editor-open .fixed-cta{display:none}
+body.xis-editor-open .how-ph::before,body.xis-editor-open .how-ph::after{pointer-events:none}
+@media (max-width:480px){
+  #xis-editor-panel{max-height:48vh;padding:12px}
+  .xis-editor-control{grid-template-columns:78px 1fr 46px;gap:6px}
+}
+</style>
+<script id="xis-editor-script">
+(function visualEditor() {
+  if (location.protocol !== "file:" && new URLSearchParams(location.search).get("edit") !== "1") return;
+
+  var selected = null;
+  var dragging = null;
+  var toggle = document.createElement("button");
+  toggle.id = "xis-editor-toggle";
+  toggle.type = "button";
+  toggle.textContent = "編集する";
+
+  var panel = document.createElement("section");
+  panel.id = "xis-editor-panel";
+  panel.setAttribute("aria-label", "ページ編集ツール");
+  panel.innerHTML =
+    '<div class="xis-editor-head"><strong>ページを編集</strong><button type="button" id="xis-editor-close">閉じる</button></div>' +
+    '<p class="xis-editor-help">文字・画像を選んでドラッグ移動。隠れている箇所は上のボタンでツールを隠して選択し、文字は「文字を直接編集」から入力してください（Enterで改行）。</p>' +
+    '<p class="xis-editor-status" id="xis-editor-status">編集する文字または画像を選んでください。</p>' +
+    '<div id="xis-editor-text-controls" hidden>' +
+      '<label class="xis-editor-control">文字サイズ<input id="xis-editor-font" type="range" min="10" max="64" step="1"><output id="xis-editor-font-value"></output></label>' +
+      '<label class="xis-editor-control">行間<input id="xis-editor-line" type="range" min="0.8" max="2.4" step="0.05"><output id="xis-editor-line-value"></output></label>' +
+    '</div>' +
+    '<div id="xis-editor-image-controls" hidden>' +
+      '<label class="xis-editor-control">画像サイズ<input id="xis-editor-scale" type="range" min="50" max="200" step="1"><output id="xis-editor-scale-value"></output></label>' +
+    '</div>' +
+    '<div id="xis-editor-position-controls" hidden>' +
+      '<label class="xis-editor-control">左右位置<input id="xis-editor-x" type="range" min="-100" max="100" step="1"><output id="xis-editor-x-value"></output></label>' +
+      '<label class="xis-editor-control">上下位置<input id="xis-editor-y" type="range" min="-100" max="100" step="1"><output id="xis-editor-y-value"></output></label>' +
+    '</div>' +
+    '<div class="xis-editor-separator"></div>' +
+    '<div class="xis-editor-actions"><button type="button" id="xis-editor-text" class="secondary">文字を直接編集</button><button type="button" id="xis-editor-copy" class="secondary">HTMLをコピー</button><button type="button" id="xis-editor-export">HTMLを書き出す</button></div>';
+
+  document.body.appendChild(toggle);
+  document.body.appendChild(panel);
+
+  var status = document.getElementById("xis-editor-status");
+  var textControls = document.getElementById("xis-editor-text-controls");
+  var imageControls = document.getElementById("xis-editor-image-controls");
+  var positionControls = document.getElementById("xis-editor-position-controls");
+  var fontControl = document.getElementById("xis-editor-font");
+  var lineControl = document.getElementById("xis-editor-line");
+  var scaleControl = document.getElementById("xis-editor-scale");
+  var xControl = document.getElementById("xis-editor-x");
+  var yControl = document.getElementById("xis-editor-y");
+
+  function isImage(el) { return el && el.tagName === "IMG"; }
+  function currentNumber(el, key, fallback) {
+    var value = parseFloat(el.getAttribute("data-xis-" + key));
+    return isFinite(value) ? value : fallback;
+  }
+  function applyTransform(el) {
+    var x = currentNumber(el, "x", 0);
+    var y = currentNumber(el, "y", 0);
+    var scale = currentNumber(el, "scale", 100) / 100;
+    el.style.transform = "translate(" + x + "%, " + y + "%) scale(" + scale + ")";
+  }
+  function selectElement(el) {
+    if (selected) selected.classList.remove("xis-editor-selected");
+    selected = el;
+    selected.classList.add("xis-editor-selected");
+    var bounds = el.getBoundingClientRect();
+    if (bounds.top > window.innerHeight / 2) {
+      panel.style.top = "56px";
+      panel.style.bottom = "auto";
+    } else {
+      panel.style.top = "auto";
+      panel.style.bottom = "max(12px,env(safe-area-inset-bottom))";
+    }
+    var img = isImage(selected);
+    textControls.hidden = img;
+    imageControls.hidden = !img;
+    positionControls.hidden = false;
+    status.textContent = (img ? "画像" : "文字") + "を選択中 — ドラッグで移動できます。";
+
+    if (!img) {
+      var style = window.getComputedStyle(selected);
+      var fontSize = Math.round(parseFloat(style.fontSize) || 16);
+      var lineHeight = parseFloat(style.lineHeight) / (parseFloat(style.fontSize) || 16);
+      fontControl.value = Math.max(10, Math.min(64, fontSize));
+      lineControl.value = Math.max(0.8, Math.min(2.4, isFinite(lineHeight) ? lineHeight : 1.5));
+      document.getElementById("xis-editor-font-value").textContent = fontControl.value + "px";
+      document.getElementById("xis-editor-line-value").textContent = Number(lineControl.value).toFixed(2);
+    } else {
+      scaleControl.value = currentNumber(selected, "scale", 100);
+      document.getElementById("xis-editor-scale-value").textContent = scaleControl.value + "%";
+    }
+
+    xControl.value = currentNumber(selected, "x", 0);
+    yControl.value = currentNumber(selected, "y", 0);
+    document.getElementById("xis-editor-x-value").textContent = xControl.value + "%";
+    document.getElementById("xis-editor-y-value").textContent = yControl.value + "%";
+  }
+  function setPosition(axis, value) {
+    if (!selected) return;
+    selected.setAttribute("data-xis-" + axis, value);
+    applyTransform(selected);
+    document.getElementById("xis-editor-" + axis + "-value").textContent = value + "%";
+  }
+  function makeExportHtml() {
+    var copy = document.documentElement.cloneNode(true);
+    copy.querySelectorAll("#xis-editor-toggle,#xis-editor-panel,#xis-editor-style,#xis-editor-script").forEach(function (el) { el.remove(); });
+    copy.querySelector("body").classList.remove("xis-editor-open", "xis-editor-panel-hidden");
+    copy.querySelectorAll(".xis-editor-selected").forEach(function (el) { el.classList.remove("xis-editor-selected"); });
+    copy.querySelectorAll("[contenteditable]").forEach(function (el) { el.removeAttribute("contenteditable"); });
+    copy.querySelectorAll("[data-xis-x],[data-xis-y],[data-xis-scale]").forEach(function (el) {
+      el.removeAttribute("data-xis-x");
+      el.removeAttribute("data-xis-y");
+      el.removeAttribute("data-xis-scale");
+    });
+    return "<!DOCTYPE html>\n" + copy.outerHTML;
+  }
+
+  toggle.addEventListener("click", function () {
+    if (!document.body.classList.contains("xis-editor-open")) {
+      document.body.classList.add("xis-editor-open");
+      document.body.classList.remove("xis-editor-panel-hidden");
+    } else {
+      document.body.classList.toggle("xis-editor-panel-hidden");
+    }
+    toggle.textContent = document.body.classList.contains("xis-editor-panel-hidden") ? "編集ツールを表示" : "編集ツールを隠す";
+  });
+  document.getElementById("xis-editor-close").addEventListener("click", function () {
+    document.body.classList.remove("xis-editor-open");
+    document.body.classList.remove("xis-editor-panel-hidden");
+    toggle.textContent = "編集する";
+  });
+
+  document.addEventListener("click", function (event) {
+    if (document.body.classList.contains("xis-editor-open") && event.target.closest(".lp a")) event.preventDefault();
+  }, true);
+  document.addEventListener("pointerdown", function (event) {
+    if (!document.body.classList.contains("xis-editor-open") || event.target.closest("#xis-editor-panel,#xis-editor-toggle")) return;
+    var target = event.target;
+    if (target.closest("button,iframe") || (target.closest("a") && !target.closest(".btn")) || !target.closest(".lp")) return;
+    var el = target.closest("img") || target.closest("h1,h2,h3,p,th,td,li,dt,dd,small,.btn");
+    if (!el) return;
+    selectElement(el);
+    if (event.button !== 0 || el.getAttribute("contenteditable") === "true") return;
+    var rect = el.getBoundingClientRect();
+    dragging = {
+      el: el, startX: event.clientX, startY: event.clientY,
+      x: currentNumber(el, "x", 0), y: currentNumber(el, "y", 0),
+      width: Math.max(rect.width, 1), height: Math.max(rect.height, 1)
+    };
+    event.preventDefault();
+  });
+  document.addEventListener("pointermove", function (event) {
+    if (!dragging) return;
+    var x = Math.max(-100, Math.min(100, Math.round(dragging.x + (event.clientX - dragging.startX) / dragging.width * 100)));
+    var y = Math.max(-100, Math.min(100, Math.round(dragging.y + (event.clientY - dragging.startY) / dragging.height * 100)));
+    dragging.el.setAttribute("data-xis-x", x);
+    dragging.el.setAttribute("data-xis-y", y);
+    applyTransform(dragging.el);
+    xControl.value = x; yControl.value = y;
+    document.getElementById("xis-editor-x-value").textContent = x + "%";
+    document.getElementById("xis-editor-y-value").textContent = y + "%";
+  });
+  document.addEventListener("pointerup", function () { dragging = null; });
+
+  fontControl.addEventListener("input", function () {
+    if (!selected || isImage(selected)) return;
+    selected.style.fontSize = fontControl.value + "px";
+    document.getElementById("xis-editor-font-value").textContent = fontControl.value + "px";
+  });
+  lineControl.addEventListener("input", function () {
+    if (!selected || isImage(selected)) return;
+    selected.style.lineHeight = lineControl.value;
+    document.getElementById("xis-editor-line-value").textContent = Number(lineControl.value).toFixed(2);
+  });
+  scaleControl.addEventListener("input", function () {
+    if (!selected || !isImage(selected)) return;
+    selected.setAttribute("data-xis-scale", scaleControl.value);
+    applyTransform(selected);
+    document.getElementById("xis-editor-scale-value").textContent = scaleControl.value + "%";
+  });
+  xControl.addEventListener("input", function () { setPosition("x", xControl.value); });
+  yControl.addEventListener("input", function () { setPosition("y", yControl.value); });
+
+  document.getElementById("xis-editor-text").addEventListener("click", function () {
+    if (!selected || isImage(selected)) {
+      status.textContent = "先に編集したい文字を選んでください。";
+      return;
+    }
+    selected.setAttribute("contenteditable", "true");
+    selected.focus();
+    status.textContent = "文字を直接入力できます。改行はEnterキーです。入力後は「編集したHTMLを書き出す」を押してください。";
+  });
+  document.addEventListener("keydown", function (event) {
+    var editable = event.target.closest && event.target.closest('[contenteditable="true"]');
+    if (event.key !== "Enter" || !editable) return;
+    event.preventDefault();
+    var selection = window.getSelection();
+    if (!selection || !selection.rangeCount) return;
+    var range = selection.getRangeAt(0);
+    if (!editable.contains(range.commonAncestorContainer)) return;
+    range.deleteContents();
+    var br = document.createElement("br");
+    range.insertNode(br);
+    range.setStartAfter(br);
+    range.collapse(true);
+    selection.removeAllRanges();
+    selection.addRange(range);
+  });
+
+  document.getElementById("xis-editor-copy").addEventListener("click", function () {
+    if (!navigator.clipboard || !navigator.clipboard.writeText) {
+      status.textContent = "このブラウザではコピーできません。HTMLを書き出してください。";
+      return;
+    }
+    navigator.clipboard.writeText(makeExportHtml()).then(function () {
+      status.textContent = "編集したHTMLをコピーしました。HTMLファイルに貼り付けて保存してください。";
+    }, function (error) {
+      status.textContent = "HTMLのコピーに失敗しました: " + error.message;
+    });
+  });
+  document.getElementById("xis-editor-export").addEventListener("click", function () {
+    var html = makeExportHtml();
+    var blob = new Blob([html], { type: "text/html;charset=utf-8" });
+    var url = URL.createObjectURL(blob);
+    var link = document.createElement("a");
+    link.href = url;
+    link.download = "semi-personal-edited.html";
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+    status.textContent = "HTMLの書き出しを開始しました。ブラウザのダウンロード一覧を確認してください。";
+  });
+})();
+</script>
+</body>
+</html>

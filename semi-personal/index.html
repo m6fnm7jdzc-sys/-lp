@@ -377,7 +377,7 @@ var META_PIXEL_ID = "957511273963780";      // 例: "123456789012345"（本番LP
 var GA4_ID        = "";      // 例: "G-XXXXXXXXXX"
 var CAPI_ENDPOINT = "";      // コンバージョンAPI中継先（サーバー側を用意した場合のみ）
 
-var LINE_EVENT = "CompleteRegistration";
+var LINE_EVENT = "LINEClick";
 
 /* ---------- Meta Pixel 基本コード ---------- */
 if (META_PIXEL_ID) {
@@ -405,7 +405,7 @@ function xisTrackLine(position) {
   var eventId = "teaser_" + Date.now() + "_" + Math.random().toString(36).slice(2, 8);
   var params = { content_name: "LINE先行登録（ティザー）", button_position: position };
 
-  if (window.fbq) fbq("track", LINE_EVENT, params, { eventID: eventId });
+  if (window.fbq) fbq("trackCustom", LINE_EVENT, params, { eventID: eventId });
   if (window.gtag) gtag("event", "teaser_line_click", { button_position: position });
 
   if (CAPI_ENDPOINT) {

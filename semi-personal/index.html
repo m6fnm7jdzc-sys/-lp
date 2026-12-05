@@ -99,9 +99,13 @@ em{font-style:normal}
 .fv-pr b span{font-family:var(--jp);font-style:normal;font-size:.36em;color:#fff;margin-left:2px;letter-spacing:0}
 .fv-pr em{display:block;font-size:calc(var(--u)*3.3);opacity:.85;margin-top:calc(var(--u)*.6)}
 .fv-zero{display:flex;flex-direction:column;gap:calc(var(--u)*1.8)}
+.fv-zero-label{align-self:center;font-size:calc(var(--u)*2.7);font-weight:900;color:var(--lime);letter-spacing:.04em;white-space:nowrap}
 .fv-zero p{display:flex;justify-content:space-between;align-items:baseline;font-weight:700;font-size:calc(var(--u)*4.3);letter-spacing:.04em;border-bottom:1px dashed rgba(255,255,255,.35);padding-bottom:calc(var(--u)*1.4);white-space:nowrap}
 .fv-zero p:last-child{border:0;padding-bottom:0}
-.fv-zero p b{font-family:var(--en);font-style:italic;font-weight:800;font-size:calc(var(--u)*9);line-height:1;color:var(--lime)}
+.fv-zero .fee-prices{display:flex;align-items:baseline;gap:calc(var(--u)*.7)}
+.fv-zero .fee-prices del{font-size:calc(var(--u)*2.5);font-weight:500;color:rgba(255,255,255,.7);text-decoration-thickness:1px}
+.fv-zero .fee-arrow{font-size:calc(var(--u)*2.7);color:rgba(255,255,255,.8)}
+.fv-zero p b{font-family:var(--en);font-style:italic;font-weight:800;font-size:calc(var(--u)*6.5);line-height:1;color:var(--lime)}
 .fv-zero p b span{font-family:var(--jp);font-style:normal;font-size:.42em;color:#fff;margin-left:1px}
 .fv-gift{margin-top:calc(var(--u)*3.2);text-align:center;white-space:nowrap}
 .fv-gift small{display:inline-flex;align-items:center;gap:calc(var(--u)*2);font-weight:900;font-size:calc(var(--u)*4.4);letter-spacing:.06em;color:#fff}
@@ -110,7 +114,7 @@ em{font-style:normal}
 .fv-gift p b{font-family:var(--en);font-style:italic;font-weight:800;font-size:1.6em;color:var(--lime);margin:0 .04em;vertical-align:-.1em;letter-spacing:-.02em}
 .fv .btn{margin-top:calc(var(--u)*3.2);font-size:calc(var(--u)*3.6);flex-wrap:nowrap;gap:0 calc(var(--u)*2);line-height:1.25;padding:calc(var(--u)*1.6) 0;white-space:nowrap}
 .fv .btn small{width:100%;text-align:center;font-size:calc(var(--u)*3.2);font-weight:700;opacity:.95;letter-spacing:.04em}
-.fv .btn-note{color:rgba(255,255,255,.85);margin-top:calc(var(--u)*2.4);font-size:calc(var(--u)*3.6)}
+.fv .btn-note{color:rgba(255,255,255,.85);margin-top:calc(var(--u)*1.6);font-size:calc(var(--u)*3);line-height:1.45}
 
 /* =========================================================
    02 新しいジムの仕組み
@@ -186,9 +190,12 @@ section.price{min-height:100svh;justify-content:space-between;padding:calc(var(-
 .plans li.rec .pn::after{content:"おすすめ";display:inline-block;margin-left:calc(var(--u)*1.6);background:var(--lime);color:var(--ink);font-size:calc(var(--u)*2.8);padding:0 calc(var(--u)*1.6);border-radius:999px;vertical-align:.25em;letter-spacing:.04em}
 .plans li.rec .pp{color:var(--g9)}
 .plans .tbd{font-family:var(--jp);font-size:calc(var(--u)*3.4);color:#B03A2E;border:1.5px dashed #B03A2E;border-radius:4px;padding:0 calc(var(--u)*1.4)}
-.zero{display:grid;grid-template-columns:1fr 1fr;gap:calc(var(--u)*2.6);margin-top:calc(var(--u)*4)}
-.zero p{white-space:nowrap;background:linear-gradient(180deg,#EDF6EA,#F3F9F1);border:1.5px solid #CFE5C8;border-radius:calc(var(--u)*2.6);padding:calc(var(--u)*3) 0;font-weight:900;color:var(--g9);font-size:calc(var(--u)*4.6);letter-spacing:.06em;line-height:1}
-.zero p b{font-family:var(--en);font-style:italic;font-weight:800;font-size:calc(var(--u)*8.8);margin-left:calc(var(--u)*1.4);vertical-align:-.08em}
+.zero-label{margin:calc(var(--u)*2.4) 0 calc(var(--u)*1.2);font-weight:900;color:var(--g9);font-size:calc(var(--u)*3.5);letter-spacing:.05em}
+.zero{display:grid;grid-template-columns:1fr 1fr;gap:calc(var(--u)*2.6);margin-top:0}
+.zero p{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(var(--u)*.5);white-space:nowrap;background:linear-gradient(180deg,#EDF6EA,#F3F9F1);border:1.5px solid #CFE5C8;border-radius:calc(var(--u)*2.6);padding:calc(var(--u)*2) 0;font-weight:900;color:var(--g9);font-size:calc(var(--u)*3.2);letter-spacing:.04em;line-height:1.1}
+.zero p del{font-weight:700;color:var(--muted);text-decoration-thickness:1px}
+.zero p b{font-family:var(--en);font-style:italic;font-weight:800;font-size:calc(var(--u)*7.8);margin-left:0;vertical-align:-.08em}
+.zero p b i{font-family:var(--jp);font-style:normal;font-size:.36em;font-weight:700;margin-right:.15em;vertical-align:.28em}
 .zero p b span{font-family:var(--jp);font-style:normal;font-size:.45em;margin-left:1px}
 .pr-txt{font-weight:700;font-size:calc(var(--u)*4.8);line-height:1.7;margin-top:calc(var(--u)*4);letter-spacing:.06em}
 .pr-note{font-size:calc(var(--u)*3.6);color:var(--muted);margin-top:calc(var(--u)*1.4)}
@@ -217,6 +224,7 @@ section.price{min-height:100svh;justify-content:space-between;padding:calc(var(-
 .merit li em{background:linear-gradient(transparent 60%,var(--lime-soft) 60%)}
 .cp-ok{font-weight:700;font-size:calc(var(--u)*3.5);line-height:1.65;margin:calc(var(--u)*4.4) 0 calc(var(--u)*3.6);color:#333}
 .cp .btn{font-size:calc(var(--u)*3.8);letter-spacing:.02em;gap:calc(var(--u)*1.8);white-space:nowrap;padding-left:calc(var(--u)*2);padding-right:calc(var(--u)*10)}
+.cp .btn-note{margin-top:calc(var(--u)*2);font-size:calc(var(--u)*3);line-height:1.45}
 
 /* =========================================================
    06 店舗・アクセス
@@ -238,6 +246,7 @@ section.price{min-height:100svh;justify-content:space-between;padding:calc(var(-
 .map iframe{width:100%;height:100%;border:0;display:block}
 .acc{padding-top:calc(var(--u)*4)}
 .acc .btn{margin-top:calc(var(--u)*5);font-size:calc(var(--u)*3.8);letter-spacing:.02em;gap:calc(var(--u)*1.8);white-space:nowrap;padding-left:calc(var(--u)*2);padding-right:calc(var(--u)*10)}
+.acc .btn-note{margin-top:calc(var(--u)*2);font-size:calc(var(--u)*3);line-height:1.45}
 
 /* ---------- フッター ---------- */
 .ft{background:var(--ink);color:rgba(255,255,255,.6);text-align:center;padding:34px 20px calc(100px + env(safe-area-inset-bottom));font-size:11px;letter-spacing:.06em}
@@ -253,6 +262,7 @@ section.price{min-height:100svh;justify-content:space-between;padding:calc(var(-
 @media (max-width:360px){.fixed-cta .btn{font-size:15px}}
 .fixed-cta .btn small{width:100%;text-align:center;font-size:10.5px;font-weight:700;opacity:.92;letter-spacing:.04em}
 .fixed-cta .btn .ico{width:38px;height:26px;font-size:9.5px}
+.fixed-cta-note{max-width:440px;margin:6px auto 0;color:var(--text);font-size:10px;font-weight:700;line-height:1.35;letter-spacing:.01em;text-align:center}
 
 /* Mobile portrait: keep text width-based and compact spacing on shorter screens. */
 @media (max-width:767px) and (orientation:portrait){
@@ -340,12 +350,16 @@ section.price{min-height:100svh;justify-content:space-between;padding:calc(var(-
   .acc-name{margin-top:calc(var(--uw)*1.5)}
   .acc-open{margin-top:calc(var(--uw)*1)}
   .acc-dl{margin-top:calc(var(--uw)*1.5)}
-  .acc-dl dt,.acc-dl dd{padding-top:calc(var(--uw)*1.2);padding-bottom:calc(var(--uw)*1.2)}
-  .map{margin-top:calc(var(--uw)*1);height:calc(var(--uw)*40)}
+  .acc-dl dt,.acc-dl dd{padding-top:calc(var(--uw)*.6);padding-bottom:calc(var(--uw)*.6)}
+  .map{flex:0 0 auto;margin-top:calc(var(--uw)*1);height:calc(var(--uw)*30)}
 }
 
 @media (max-width:767px) and (orientation:portrait) and (max-height:580px){
-  .acc .btn{display:none}
+  .acc .btn,.acc .btn-note{display:none}
+}
+
+@media (max-width:360px) and (orientation:portrait) and (max-height:640px){
+  .map{height:calc(var(--uw)*34)}
 }
 
 </style>
@@ -450,8 +464,9 @@ document.addEventListener("click", function (e) {
       </div>
       <i></i>
       <div class="fv-zero">
-        <p>入会金<b>0<span>円</span></b></p>
-        <p>体験料<b>0<span>円</span></b></p>
+        <small class="fv-zero-label">OPEN特典で今だけ</small>
+        <p><span>入会金</span><span class="fee-prices"><del>11,000円</del><span class="fee-arrow">→</span><b>0<span>円</span></b></span></p>
+        <p><span>体験料</span><span class="fee-prices"><del>4,400円</del><span class="fee-arrow">→</span><b>0<span>円</span></b></span></p>
       </div>
     </div>
 
@@ -461,6 +476,7 @@ document.addEventListener("click", function (e) {
     </div>
 
     <a class="btn js-line" data-cta="fv" href="https://lin.ee/ZtVk7vW" target="_blank" rel="noopener"><span class="ico">LINE</span>LINEで限定特典の案内を受け取る</a>
+    <p class="btn-note">※特典内容は12月中にLINEで先行公開します。まだ通うか決めていない方も、お気軽にご登録ください！</p>
   </section>
 
   <!-- ===== SECTION 02 新しいジムの仕組み ===== -->
@@ -540,9 +556,10 @@ document.addEventListener("click", function (e) {
       <li><p class="pn">月<i>8</i>回</p><p class="pm">29,800<span>円</span></p><p class="pp">3,725円</p></li>
     </ul>
 
+    <p class="zero-label">OPEN特典で今だけ</p>
     <div class="zero">
-      <p>入会金<b>0<span>円</span></b></p>
-      <p>無料体験<b>0<span>円</span></b></p>
+      <p><span>入会金 <del>11,000円</del></span><b><i>→</i>0<span>円</span></b></p>
+      <p><span>体験料 <del>4,400円</del></span><b><i>→</i>0<span>円</span></b></p>
     </div>
     <p class="pr-txt">ライフスタイルに合わせて、<br>通う回数をお選びいただけます。</p>
     <p class="pr-note">※表示価格はすべて税込です。</p>
@@ -566,8 +583,9 @@ document.addEventListener("click", function (e) {
       </ol>
     </div>
 
-    <p class="cp-ok">通うかどうかは、詳細を見てから<br>決めていただいて大丈夫です。</p>
+    <p class="cp-ok">通うかどうかは、詳細を見てから<br>決めていただいて大丈夫です！</p>
     <a class="btn js-line" data-cta="campaign" href="https://lin.ee/ZtVk7vW" target="_blank" rel="noopener"><span class="ico">LINE</span>LINEで限定特典の案内を受け取る</a>
+    <p class="btn-note">※特典内容は12月中にLINEで先行公開します。まだ通うか決めていない方も、お気軽にご登録ください！</p>
     
   </section>
 
@@ -589,6 +607,7 @@ document.addEventListener("click", function (e) {
       src="https://www.google.com/maps?q=%E3%82%BB%E3%83%9F%E3%83%91%E3%83%BC%E3%82%BD%E3%83%8A%E3%83%AB%E3%82%B8%E3%83%A0%20XIS%EF%BC%88%E3%82%A8%E3%82%AF%E3%82%B7%E3%82%B9%EF%BC%89%20%E8%95%A8%E5%BA%97%20%E5%9F%BC%E7%8E%89%E7%9C%8C%E8%95%A8%E5%B8%82%E5%A1%9A%E8%B6%8A2%E4%B8%81%E7%9B%AE10-15&ll=35.8259129,139.6971833&z=16&hl=ja&output=embed"></iframe></div>
 
     <a class="btn js-line" data-cta="access" href="https://lin.ee/ZtVk7vW" target="_blank" rel="noopener"><span class="ico">LINE</span>LINEで限定特典の案内を受け取る</a>
+    <p class="btn-note">※特典内容は12月中にLINEで先行公開します。まだ通うか決めていない方も、お気軽にご登録ください！</p>
   </section>
 
 </main>
@@ -601,6 +620,7 @@ document.addEventListener("click", function (e) {
 
 <div class="fixed-cta" id="fixedCta">
   <a class="btn js-line" data-cta="fixed" href="https://lin.ee/ZtVk7vW" target="_blank" rel="noopener"><span class="ico">LINE</span>LINEで限定特典の案内を受け取る<small>最大45,200円相当の先行特典をご案内</small></a>
+  <p class="fixed-cta-note">※特典内容は12月中にLINEで先行公開します。まだ通うか決めていない方も、お気軽にご登録ください！</p>
 </div>
 
 <script>

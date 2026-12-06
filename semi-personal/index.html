@@ -898,5 +898,128 @@ body.xis-editor-open .how-ph::before,body.xis-editor-open .how-ph::after{pointer
   });
 })();
 </script>
+<!-- XIS ユニークユーザー計測 -->
+<script>
+(function () {
+  try {
+    if (location.origin !== "https://gym-xis.com") return;
+    const LP_VARIANT = "new";
+    const ENDPOINT = "https://xis-line-tracking.personal-gym-xis-east.workers.dev/analytics";
+    const KEY = "xis_analytics_visitor";
+    const OPT_OUT = "xis_analytics_optout";
+    const TTL = 90 * 86400000;
+    const q = new URLSearchParams(location.search);
+    if (q.get("xis_analytics") === "off") {
+      localStorage.setItem(OPT_OUT, "1");
+      localStorage.removeItem(KEY);
+      return;
+    }
+    if (q.get("xis_analytics") === "on") localStorage.removeItem(OPT_OUT);
+    if (localStorage.getItem(OPT_OUT) === "1") return;
+    const now = Date.now();
+    let saved = null;
+    try { saved = JSON.parse(localStorage.getItem(KEY)); } catch (_) {}
+    const uuid = /^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/i;
+    const visitorId = saved && uuid.test(saved.id) && saved.expires > now ? saved.id : crypto.randomUUID();
+    localStorage.setItem(KEY, JSON.stringify({id:visitorId,expires:now+TTL}));
+    const source = (q.get("utm_source") || "").toLowerCase();
+    const medium = (q.get("utm_medium") || "").toLowerCase();
+    const fbclid = q.get("fbclid") || "";
+    const paid = /^(meta|facebook|instagram|fb|ig)$/.test(source) &&
+      /^(paid_social|paid|cpc|ppc|social_paid)$/.test(medium) &&
+      /^[A-Za-z0-9_-]{1,500}$/.test(fbclid);
+    function record(type, position) {
+      try {
+        if (localStorage.getItem(OPT_OUT) === "1") return;
+        const data = new URLSearchParams({visitor_id:visitorId,event_id:crypto.randomUUID(),event_type:type,lp_variant:LP_VARIANT,traffic_source:paid?"meta_paid":"other",button_position:position||""});
+        fetch(ENDPOINT,{method:"POST",mode:"no-cors",credentials:"omit",referrerPolicy:"origin",keepalive:true,body:data}).catch(function () {});
+      } catch (_) {}
+    }
+    record("page_view", "");
+    document.addEventListener("click", function (e) {
+      const button = e.target.closest && e.target.closest("a.js-line[data-cta]");
+      if (button) record("line_click",button.getAttribute("data-cta")||"other");
+    }, true);
+
+    // XIS スクロール・セクション到達・アクティブ滞在（独立集計）
+    (function () {
+      const engagementEndpoint = ENDPOINT.replace(/\/analytics$/, "/engagement");
+      const pageId = crypto.randomUUID();
+      const sections = Array.from(document.querySelectorAll("main > section[data-screen-label]"));
+      if (!sections.length) return;
+      const reached = Object.create(null);
+      let depth = 0, activeMs = 0, seq = 0, lastSent = "";
+      const LP_VERSION = "2026-12-06-v1"; // LPを変更したときはこの値も変更
+      const adRaw = q.get("ad_id") || q.get("utm_content") || "";
+      const adId = /^[0-9]{1,30}$/.test(adRaw) ? adRaw : "unknown";
+      const platformRaw = (q.get("site_source") || source || "").toLowerCase();
+      const platform = ({ig:"instagram",instagram:"instagram",fb:"facebook",facebook:"facebook",msg:"messenger",messenger:"messenger",an:"audience_network",audience_network:"audience_network"})[platformRaw] || "unknown";
+      const ua=navigator.userAgent||"";
+      const device=/iPhone|iPad|iPod/i.test(ua)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1)?"ios":/Android/i.test(ua)?"android":/Windows|Macintosh|Linux|CrOS/i.test(ua)?"desktop":"other";
+      let lastSection="unknown", lcp=null, ttfb=null, periodic=0, lifecycle=0;
+      const clicks=[];
+      try { const n=performance.getEntriesByType("navigation")[0]; if(n&&n.responseStart>0)ttfb=Math.min(120000,Math.round(n.responseStart)); }catch(_){}
+      try { if(PerformanceObserver.supportedEntryTypes.includes("largest-contentful-paint")){const o=new PerformanceObserver(list=>{for(const e of list.getEntries())lcp=Math.min(120000,Math.round(e.startTime));});o.observe({type:"largest-contentful-paint",buffered:true});}}catch(_){}
+      let lastTick = performance.now(), lastActivity = lastTick;
+      let wasVisible = !document.hidden;
+      const cap = 4 * 3600000;
+      function measure(addTime) {
+        const now = performance.now();
+        const elapsed = Math.min(2000, Math.max(0, Math.round(now - lastTick)));
+        lastTick = now;
+        if (document.hidden) return;
+        const h = Math.max(1, window.innerHeight);
+        const docH = Math.max(h, document.documentElement.scrollHeight, document.body.scrollHeight);
+        const bottom = Math.max(0, window.scrollY) + h;
+        depth = Math.max(depth, docH - bottom <= 8 ? 100 : Math.min(99, Math.floor(100 * bottom / docH)));
+        let best = null, bestVisible = 0;
+        sections.forEach(function (el, i) {
+          const r = el.getBoundingClientRect();
+          const visible = Math.max(0, Math.min(h,r.bottom)-Math.max(0,r.top));
+          if (r.height <= 0 || visible < Math.min(h,r.height)*0.25) return;
+          const k = "s" + String(i+1).padStart(2,"0");
+          if (!(k in reached)) reached[k]=0;
+          if (visible > bestVisible) { bestVisible=visible; best=k; }
+        });
+        if(best) lastSection=best;
+        if (addTime && wasVisible && now-lastActivity <= 60000) {
+          const dt = Math.min(elapsed,cap-activeMs);
+          activeMs += dt;
+          if (best) reached[best] += dt;
+        }
+      }
+      function flush(force) {
+        try {
+          if (localStorage.getItem(OPT_OUT)==="1") return;
+          const json=JSON.stringify(reached);
+          if(seq>=40) return;
+          const signature=depth+":"+activeMs+":"+json+":"+lastSection+":"+clicks.length+":"+lcp;
+          if (!force && signature===lastSent) return;
+          lastSent=signature;
+          const data=new URLSearchParams({visitor_id:visitorId,page_id:pageId,lp_variant:LP_VARIANT,
+            traffic_source:paid?"meta_paid":"other",max_depth:String(depth),active_ms:String(activeMs),
+            sections:json,seq:String(++seq),schema:"2",ad_id:adId,platform:platform,device:device,lp_version:LP_VERSION,
+            last_section:lastSection,clicks:JSON.stringify(clicks),ttfb_ms:ttfb===null?"":String(ttfb),lcp_ms:lcp===null?"":String(lcp)});
+          fetch(engagementEndpoint,{method:"POST",mode:"no-cors",credentials:"omit",referrerPolicy:"origin",keepalive:true,body:data}).catch(function(){lastSent="";});
+        } catch (_) {}
+      }
+      function activity(){lastActivity=performance.now();}
+      ["scroll","pointerdown","touchstart","keydown"].forEach(function(type){window.addEventListener(type,activity,{passive:true});});
+      measure(false); flush(true);
+      setInterval(function(){measure(true);},1000);
+      setInterval(function(){if(!document.hidden && periodic<12){periodic++;flush(false);}},20000);
+      document.addEventListener("visibilitychange",function(){
+        if(document.hidden){wasVisible=false; if(lifecycle<8){lifecycle++;flush(false);}}
+        else{wasVisible=true; lastTick=lastActivity=performance.now();measure(false);}
+      });
+      window.addEventListener("pagehide",function(){measure(false);flush(false);});
+      document.addEventListener("click",function(e){
+        const a=e.target.closest&&e.target.closest("a.js-line[data-cta]");
+        if(a){measure(true);if(clicks.length<12){const p=a.getAttribute("data-cta")||"other";const inside=a.closest("section[data-screen-label]");const i=sections.indexOf(inside);const section=i>=0?"s"+String(i+1).padStart(2,"0"):lastSection;if(i>=0&&!(section in reached))reached[section]=0;clicks.push([["fv","campaign","line_section","fixed","cta4","access"].includes(p)?p:"other",section,Math.min(86400000,Math.round(performance.now()))]);flush(true);}}
+      },true);
+    })();
+  } catch (_) {}
+})();
+</script>
 </body>
 </html>

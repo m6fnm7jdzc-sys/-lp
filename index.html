@@ -826,6 +826,10 @@ body{word-break:auto-phrase}
 }
 /* 数字と単位・金額は途中で割らない */
 .nb{white-space:nowrap}
+/* 特徴03: 価格は1行の見出し行として独立させ、句点が行頭に落ちないようにする。
+   「（月2回プラン）」は途中で割らず、狭い画面では価格の下に丸ごと回る */
+.reason .price-line{display:block}
+.reason .price-note{white-space:nowrap}
 </style>
 </head>
 <body>
@@ -993,7 +997,7 @@ body{word-break:auto-phrase}
 
 <div class="reason">
 <div class="reason-head"><span class="reason-num">03</span><h3><span class="phrase">月<span class="nb">9,800円〜</span>、</span><br><span class="phrase">無理なく続けられる価格</span></h3></div>
-<p><span class="phrase"><span class="price-big nb">月額9,800円〜</span></span><wbr><span class="phrase">（<span class="nb">月2回プラン</span>）。</span><wbr><span class="phrase"><span class="nb">月6回プラン</span>なら</span><wbr><span class="phrase"><span class="nb">1回あたり3,900円</span>で、</span><wbr><span class="phrase">プロの</span><wbr><span class="phrase">指導を</span><wbr><span class="phrase">受けられます。</span><wbr><span class="phrase"><span class="nb">月6回・月8回</span>なら、</span><wbr><span class="phrase">初月会費も</span><wbr><span class="phrase">無料です。</span></p>
+<p><span class="price-line"><span class="price-big nb">月額9,800円〜</span><span class="price-note">（月2回プラン）</span></span><span class="phrase"><span class="nb">月6回プラン</span>なら</span><wbr><span class="phrase"><span class="nb">1回あたり3,900円</span>で、</span><wbr><span class="phrase">プロの</span><wbr><span class="phrase">指導を</span><wbr><span class="phrase">受けられます。</span><wbr><span class="phrase"><span class="nb">月6回・月8回</span>なら、</span><wbr><span class="phrase">初月会費も</span><wbr><span class="phrase">無料です。</span></p>
 </div>
 
 <a class="cta" href="https://lin.ee/xV608kk" target="_blank" rel="noopener noreferrer"><span class="line-badge">LINE</span>今すぐ体験予約する</a>

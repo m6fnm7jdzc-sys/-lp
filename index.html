@@ -2271,7 +2271,8 @@ table.compare thead th.xis{background:#14532d;color:#fff}
 
 <script>
 /* 直接予約ページのURL設定（ここにURLを入れると、すべての
-   「LINE登録せずに直接予約する」リンクに反映されます） */
+   「LINE登録せずに直接予約する」リンクに反映されます。
+   URL未設定の間も、テキストリンクは表示されます） */
 var DIRECT_BOOKING_URL = "";
 (function () {
   var links = document.querySelectorAll("[data-direct-booking]");
@@ -2281,7 +2282,7 @@ var DIRECT_BOOKING_URL = "";
       a.target = "_blank";
       a.rel = "noopener noreferrer";
     } else {
-      a.style.display = "none";
+      a.addEventListener("click", function (e) { e.preventDefault(); });
     }
   });
 })();

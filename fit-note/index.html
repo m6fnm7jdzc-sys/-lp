@@ -9,7 +9,11 @@
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="default" />
 <meta name="apple-mobile-web-app-title" content="XIS Fit Note" />
-<meta name="description" content="XIS Fit Note｜食事・体重・体調を整える、あなた専用の記録アプリ。減らす・キープ・増やす・整える目標と、生理前・生理中・生理後まで。生理の記録から次回の目安も分かります。" />
+<meta name="description" content="XIS Fit Note｜食事・体重・体調を整える記録アプリ。登録なし・無料で、今日の目安とPFCが分かります。記録はこの端末に保存されます。" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="XIS Fit Note｜食事・体重・体調を整える記録アプリ" />
+<meta property="og:description" content="登録なし・無料。今日あと食べられる目安とPFCが、すぐ分かります。" />
+<meta name="twitter:card" content="summary" />
 <title>XIS Fit Note｜食事・体重・体調を整える、あなた専用の記録アプリ</title>
 <style>
 :root{
@@ -576,6 +580,11 @@ details.fold .fold-body{padding:0 18px 18px;font-size:.95rem}
 .avatar-preview .avatar-logo{width:80px;max-height:52px}
 .avatar-preview.has-photo{width:84px;height:84px;border-color:#fff;box-shadow:0 0 0 3px var(--lime),0 8px 20px rgba(18,63,46,.18)}
 .avatar-preview.has-photo img{border-radius:999px}
+#appearanceCard .nb{display:inline-block}
+#appearanceCard .appear-copy{min-width:0}
+#appearanceCard .appear-copy b{color:var(--deep);font-size:1.05rem;line-height:1.45}
+#appearanceCard .appear-copy p{margin:4px 0 0;line-height:1.6}
+#appearanceCard .data-btn{padding-left:8px;padding-right:8px}
 .data-btn{min-height:62px;font-size:.95rem;border-radius:16px}
 .seg button{min-height:62px;font-size:1rem;border-radius:16px}
 .stepper button{min-height:68px}
@@ -1003,9 +1012,44 @@ details.fold summary::after{position:absolute;right:18px;top:50%;transform:trans
  .barcode-fallback{grid-template-columns:1fr}
  .barcode-fallback .ghost{min-height:54px}
 }
+/* 右上アイコン：やる気につながるよう大きく目立たせ、プラスは重ねず横に小さく並べる。
+   スマホでも左のロゴとぶつからず横にはみ出さない範囲で最大化する */
+.avatar-btn{display:flex;align-items:center;justify-content:center;gap:11px;width:auto;min-width:0;max-width:100%;height:94px;padding:7px 10px 7px 20px;border:2.5px solid var(--mint2);border-radius:999px;overflow:visible;box-shadow:0 6px 18px rgba(18,63,46,.14)}
+.avatar-btn .avatar-logo{flex:0 0 auto;width:134px;max-height:66px}
+.avatar-btn::after{position:static;right:auto;bottom:auto;flex:0 0 auto;display:flex;align-items:center;justify-content:center;width:29px;height:29px;border:0;font-size:19px;line-height:1}
+.avatar-btn.has-photo{width:auto;min-width:0;height:94px;padding:6px 10px 6px 6px;border:2.5px solid var(--mint2);border-radius:999px;background:#fff;box-shadow:0 6px 18px rgba(18,63,46,.14)}
+.avatar-btn.has-photo img{flex:0 0 auto;width:80px;height:80px;border:3px solid var(--lime);border-radius:999px;object-fit:cover}
+@media(max-width:520px){
+ .topbar-in{padding:10px 14px;gap:10px}
+ .avatar-btn{gap:10px;height:88px;padding:7px 9px 7px 18px}
+ .avatar-btn .avatar-logo{width:122px;max-height:62px}
+ .avatar-btn::after{width:28px;height:28px}
+ .avatar-btn.has-photo{height:88px;padding:6px 9px 6px 6px}
+ .avatar-btn.has-photo img{width:74px;height:74px}
+}
+@media(max-width:360px){
+ .topbar-in{padding-left:11px;padding-right:11px;gap:8px}
+ .avatar-btn{gap:8px;height:80px;padding:6px 8px 6px 15px}
+ .avatar-btn .avatar-logo{width:106px;max-height:56px}
+ .avatar-btn::after{width:26px;height:26px;font-size:17px}
+ .avatar-btn.has-photo{height:80px;padding:5px 8px 5px 5px}
+ .avatar-btn.has-photo img{width:68px;height:68px}
+}
 .fs-sub,.fs-desc,.fs-title{text-wrap:pretty;overflow-wrap:break-word}
 .toast{text-wrap:balance;line-height:1.5}
 .meal-diary h3 .muted:empty{display:none}
+/* ===== 公式公開前の最終改善 =====
+   上位の食事記録アプリの型（残り目安を最初に、区分ごとの日記、
+   検索・最近・よく使うから1タップ、追加直後の取り消し）をXISの形で。 */
+#obPhaseChips{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#obPhaseChips .chip{width:100%;padding:10px 6px;white-space:normal;line-height:1.4}
+#obCycleChips .chip{padding:9px 13px}
+.cat-row{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
+.cat-row .chip{min-height:46px;padding:8px 2px;font-size:.86rem;white-space:normal;line-height:1.35}
+@media(max-width:380px){.cat-row{grid-template-columns:repeat(3,1fr)}}
+.toast{display:flex;align-items:center;gap:12px;justify-content:space-between;border-radius:18px;padding:11px 12px 11px 18px;width:min(92vw,520px);text-align:left}
+.toast .toast-text{flex:1;min-width:0;text-wrap:balance;line-height:1.5}
+.toast .toast-action{flex:0 0 auto;border:0;background:#fff;color:var(--deep);font-weight:800;border-radius:999px;min-height:40px;padding:7px 15px;font-size:.88rem}
 </style>
 </head>
 <body>
@@ -1105,7 +1149,7 @@ details.fold summary::after{position:absolute;right:18px;top:50%;transform:trans
 <p class="goal-line" id="goalLine"></p>
 </div>
 
-<div class="card xis-cta" id="xisCta"><div class="cta-eyebrow">セミパーソナルジム XIS</div><h3>無料体験で、<br />一度体を動かしてみませんか</h3><p><span class="nb">最大3名のセミパーソナルで、</span><span class="nb">一人ひとりのメニューを</span><span class="nb">トレーナーが見ます。</span><span class="nb">まずは内容を見るだけでも</span><span class="nb">大丈夫です。</span><span class="nb">気になったタイミングで</span><span class="nb">どうぞ。</span></p><div class="cta-meta"><span>最大3名</span><span>開始10分前から入店OK</span><span>内容を見るだけでもOK</span></div><div class="cta-link-row"><a class="cta-link book" href="https://gym-xis.com/" target="_blank" rel="noopener noreferrer">無料体験の内容を見る<span class="cta-arrow" aria-hidden="true">›</span></a></div><p class="cta-note">タップすると、無料体験のページが開きます</p></div>
+<div class="card xis-cta" id="xisCta"><div class="cta-eyebrow">セミパーソナルジム XIS</div><h3>無料体験で、<br />一度体を動かしてみませんか</h3><p><span class="nb">最大3名のセミパーソナルで、</span><span class="nb">一人ひとりのメニューを</span><span class="nb">トレーナーが見ます。</span><span class="nb">まずは内容を見るだけでも</span><span class="nb">どうぞ。</span></p><div class="cta-meta"><span>最大3名</span><span>一人ひとりのメニュー</span></div><div class="cta-link-row"><a class="cta-link book" href="https://gym-xis.com/" target="_blank" rel="noopener noreferrer">無料体験の内容を見る<span class="cta-arrow" aria-hidden="true">›</span></a></div><p class="cta-note">タップすると、無料体験のページが開きます</p></div>
 
 <details class="fold">
 <summary>水分・今日のチェック</summary>
@@ -1427,37 +1471,27 @@ details.fold summary::after{position:absolute;right:18px;top:50%;transform:trans
 
 <div class="card" id="appearanceCard">
 <h3>あなたのアイコン</h3>
-<p class="muted" style="margin:0">最初はXISのロゴです。自分の写真にすると、開くたびに自分のアプリらしくなります。</p>
+<p class="muted" style="margin:0"><span class="nb">自分の写真にすると、</span><span class="nb">開くたびに</span><span class="nb">自分のアプリらしくなります。</span></p>
 <div class="appear-row"><div class="avatar-preview" id="avatarPreview" aria-hidden="true"></div>
-<div><b style="color:var(--deep);font-size:1.05rem">自分だけのアイコンに</b><p class="muted" style="margin:3px 0 0">画面の右上に表示されます。写真はこの端末内だけに保存されます。</p></div></div>
+<div class="appear-copy"><b>右上に大きく表示</b><p class="muted"><span class="nb">最初は</span><span class="nb">XISのロゴです。</span><br><span class="nb">写真は</span><span class="nb">端末内だけに保存。</span></p></div></div>
 <div class="data-grid" style="margin-top:12px">
-<button type="button" class="data-btn" id="avatarPhotoBtn">自分の写真を設定<small>端末内だけに保存</small></button>
-<button type="button" class="data-btn" id="avatarPhotoRemove">写真を外す<small>XISのロゴに戻る</small></button>
+<button type="button" class="data-btn" id="avatarPhotoBtn">自分の写真にする<small>自分らしくなる</small></button>
+<button type="button" class="data-btn" id="avatarPhotoRemove">ロゴに戻す<small>最初のXISロゴ</small></button>
 </div>
 <input type="file" id="avatarPhotoInput" accept="image/*" class="hidden" aria-label="自分のアイコンの写真を選ぶ" />
-<p class="legal-note">ホーム画面のアイコンはXISのロゴです。ここで変えられるのは、アプリの中で使うアイコンです。</p>
+<p class="legal-note"><span class="nb">ホーム画面のアイコンは</span><span class="nb">XISのロゴのままです。</span><span class="nb">ここで変わるのは、</span><span class="nb">アプリの中のアイコンです。</span></p>
 </div>
 
 <div class="notice" id="lineWarning" style="display:none">
 LINEの中で開いているようです。記録を残すために、ブラウザ（Safari／Chrome）で開き直してください。
 </div>
 
-<div class="card" id="ctaLinkCard">
-<h3>無料体験のリンク</h3>
-<p class="muted" style="margin:0 0 14px">ホーム下部の無料体験ボタンは、このURLへ進みます。URLを変更する場合は、ここで新しいURLを保存してください。</p>
-<div class="field"><label for="ctaBookingUrl">無料体験・予約ページのURL</label>
-<input type="url" id="ctaBookingUrl" class="text-in" placeholder="https://gym-xis.com/" value="https://gym-xis.com/" inputmode="url" /></div>
-<button type="button" class="ghost" id="ctaLinkSave">リンクを保存</button>
-<p class="msg" id="ctaLinkMsg" aria-live="polite"></p>
-</div>
-
 <div class="card">
 <h3>記録の管理</h3>
 <div class="data-grid">
-<button type="button" class="data-btn" id="copyBtn">トレーナーへ送る文をコピー<small>LINEに貼るだけ</small></button>
 <button type="button" class="data-btn" id="exportBtn">書き出す<small>機種変更用ファイル</small></button>
 <button type="button" class="data-btn" id="importBtn">読み込む<small>ファイルから復元</small></button>
-<button type="button" class="data-btn danger" id="clearBtn">すべて削除<small>この端末から消す</small></button>
+<button type="button" class="data-btn danger" id="clearBtn" style="grid-column:1/-1">すべて削除<small>この端末から消す</small></button>
 </div>
 <input type="file" id="importFile" accept="application/json,.json" class="hidden" aria-label="記録ファイルを選ぶ" />
 <p class="msg" id="dataMsg" aria-live="polite"></p>
@@ -1496,7 +1530,7 @@ LINEの中で開いているようです。記録を残すために、ブラウ�
 </ul></div>
 </details>
 <div style="text-align:center;margin:20px 0 12px" role="img" aria-label="XIS Fit Note"><span class="lk-emblem" aria-hidden="true"><span class="xis-lockup"><img class="logo" data-logo alt="" /><span class="lk-fitnote">FIT NOTE</span></span></span></div>
-<p class="footer-note">食事・体重・体調を整える、あなた専用の記録アプリ<br />基礎代謝はMifflin-St Jeor式で算出しています。最初の目安は推定で、記録から調整していきます。<br />迷ったら、記録をコピーしてトレーナーへ送ってください。</p>
+<p class="footer-note">食事・体重・体調を整える、あなた専用の記録アプリ<br />基礎代謝はMifflin-St Jeor式で算出しています。最初の目安は推定で、記録から調整していきます。</p>
 </section>
 </main>
 
@@ -1543,7 +1577,7 @@ LINEの中で開いているようです。記録を残すために、ブラウ�
 <input type="text" id="barcodeCode" class="text-in" inputmode="numeric" autocomplete="off" placeholder="例：4900000000000" /></div>
 <button type="button" class="primary" id="lookupBarcodeBtn">商品を検索する</button>
 <details class="fold" style="margin-top:14px" id="barcodeManual">
-<summary>名前と栄養を入力して保存</summary>
+<summary>見つからない時は、名前と栄養を入力</summary>
 <div class="fold-body">
 <div class="field"><label for="barcodeName">商品名</label><input type="text" id="barcodeName" class="text-in" maxlength="40" placeholder="例：プロテインバー" /></div>
 <div class="form-grid">
@@ -1613,8 +1647,8 @@ LINEの中で開いているようです。記録を残すために、ブラウ�
 <div id="obStep1">
 <div class="ob-card">
 <div class="ob-sex" role="group" aria-label="女性用・男性用">
-<button type="button" id="obFemale" aria-pressed="true">女性用<small>目標＋<span class="nb">生理前・生理中・生理後</span></small></button>
-<button type="button" id="obMale" aria-pressed="false">男性用<small><span class="nb">減らす・キープ</span>・<span class="nb">増やす・整える</span></small></button>
+<button type="button" id="obFemale" aria-pressed="true">女性用</button>
+<button type="button" id="obMale" aria-pressed="false">男性用</button>
 </div>
 <div class="field"><label for="obAge">年齢 <output id="obAgeOut"></output></label>
 <input type="range" id="obAge" min="16" max="75" step="1" /></div>
@@ -1664,7 +1698,7 @@ LINEの中で開いているようです。記録を残すために、ブラウ�
 <div class="stat"><div class="l">基礎代謝</div><div class="v" id="obBmr">–</div></div>
 </div>
 </div>
-<p class="muted" style="text-align:center;margin:0 0 14px">はじめたら、まず<span class="nb">食べたものを1つ</span>追加してみてください。<br />あと食べられる目安が見えます。</p>
+<p class="muted" style="text-align:center;margin:0 0 14px"><span class="nb">はじめたら、食べたものを</span><span class="nb">1つ追加してみてください。</span><br /><span class="nb">あと食べられる目安が</span><span class="nb">見えます。</span></p>
 <div class="ob-actions">
 <button type="button" class="primary" id="obDone">はじめる</button>
 <button type="button" class="ob-skip" id="obBack3">戻る</button>
@@ -1690,12 +1724,12 @@ var vision=emptyVision(),draftVision=null;
 /* アイコンは初期がXISの正式ロゴ。変えられるのは自分の写真だけ（プリセットなし） */
 function emptyAppearance(){return{theme:"mint",photo:""};}
 var appearance=emptyAppearance(),lastAvatarKey="";
-/* 無料体験への導線（設定済み前提で常時表示。LINE登録済みの人へ渡すためLINE案内は入れない）
-   正式な無料体験・予約URLが決まったら DEFAULT_BOOKING_URL を差し替える。
-   設定画面で保存したURLがある場合は、そちらが優先される。 */
+/* 無料体験への導線（常時表示。LINE登録済みの人へ渡すためLINE案内は入れない）
+   正式な無料体験・予約URLへ差し替える時は DEFAULT_BOOKING_URL を変更する。
+   利用者側では変更できない。 */
 var DEFAULT_BOOKING_URL="https://gym-xis.com/";
 function emptyLinks(){return{bookingUrl:""};}
-function bookingUrl(){return links.bookingUrl||DEFAULT_BOOKING_URL;}
+function bookingUrl(){return DEFAULT_BOOKING_URL;}
 var links=emptyLinks();
 function sanitizeLinks(g){
 var out=emptyLinks();if(!g||typeof g!=="object")return out;
@@ -1766,8 +1800,12 @@ pencil:'<path d="M4 20l4.5-1L20 7.5a2.1 2.1 0 0 0-3-3L5.5 16z"/><path d="m14.5 6
 return '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(paths[name]||paths.box)+'</svg>';
 }
 var toastTimer=null;
-function toast(text){var t=$("toast");t.textContent=text;t.classList.add("show");
-clearTimeout(toastTimer);toastTimer=setTimeout(function(){t.classList.remove("show");},2400);}
+function toast(text,actionLabel,actionFn){var t=$("toast");t.innerHTML="";
+var span=document.createElement("span");span.className="toast-text";span.textContent=text;t.appendChild(span);
+if(actionLabel&&actionFn){var b=document.createElement("button");b.type="button";b.className="toast-action";b.textContent=actionLabel;
+b.addEventListener("click",function(){clearTimeout(toastTimer);t.classList.remove("show");actionFn();});t.appendChild(b);}
+t.classList.add("show");
+clearTimeout(toastTimer);toastTimer=setTimeout(function(){t.classList.remove("show");},actionLabel?8000:2400);}
 
 /* ---------- 保存 ---------- */
 function sanitizeFoods(list){
@@ -1926,16 +1964,16 @@ function phases(r){
 var solid=state.bulk==="solid";
 var list=[
 {id:"cut",name:"減らす時期（減量）",short:"減らす時期",sub:"減量",tag:"体重を落とす",base:r.cut,range:[r.cut-50,r.cut+50],
-desc:r.deficit>0?"キープできる量より約"+fmt(r.deficit)+"kcal少なめ。"+paceText(r.deficit,"減る")+"です。":"キープできる量が安全の下限に近いため、無理に減らさずキープできる量を目安にしています。",
+desc:r.deficit>0?"主食を抜かず、量を少し整える時期です。":"キープできる量が安全の下限に近いため、無理に減らさずキープできる量を目安にしています。",
 detail:"主食を抜かず、量を少し整えるイメージです。タンパク質をしっかり摂ると、メリハリを保ちながら落としやすくなります。"},
 {id:"maintain",name:"キープする時期（維持）",short:"キープする時期",sub:"維持",tag:"体重を保つ",base:r.maintain,range:[r.maintain-100,r.maintain+100],
 desc:"今の体重を保つ時期。忙しい時や外食の日はここが目安です。",
 detail:"キープは休憩ではなく、体を整えて次につなげる大切な時期です。体重が同じでも、トレーニングの質が上がれば見た目は変わります。"},
 {id:"bulk",name:"増やす時期（増量）",short:"増やす時期",sub:"増量",tag:solid?"しっかり・脂肪も増えやすい":"ゆっくり（おすすめ）",base:r.bulk,range:[r.bulk-60,r.bulk+60],
-desc:"キープできる量より約"+fmt(r.bulkAdd)+"kcal多め。"+paceText(r.bulkAdd,"増える")+"です。"+(solid?"しっかり増やす設定は、脂肪も増えやすいペースです。":""),
+desc:solid?"体重を優先して増やす時期です。脂肪も増えやすいペースです。":"主食を少し足して、ゆっくり増やす時期です。",
 detail:"迷ったら「ゆっくり増やす」がおすすめです。増えた分はまず主食（炭水化物）で摂り、タンパク質は体重×1.6〜2.0gで十分です。2週間ほど増えなければ主食を少し足し、増え方が速ければ少し減らしてください。"+(solid?"「しっかり増やす」は体重を増やすことを優先する分、脂肪も増えやすいペースです。お腹周りが目立ってきたら「ゆっくり増やす」に戻してください。":"ペースは設定で変えられます。")},
 {id:"recovery",name:"整える時期（回復）",short:"整える時期",sub:"回復",tag:"しっかり食べる",base:r.recovery,range:[r.maintain+50,r.recovery+80],
-desc:"疲れが溜まった時に、キープできる量より約"+fmt(r.recovery-r.tdee)+"kcal多めでしっかり食べて整える時期です。",
+desc:"疲れが溜まった時に、しっかり食べて整える時期です。",
 detail:"睡眠不足や強い疲労がある時は、減らすより食べることが回復の近道です。数日〜1週間、キープの量より少し多めで過ごしましょう。"}];
 return list.map(function(p){
 var adj=(state.adjustments&&state.adjustments[p.id])||0;
@@ -2397,22 +2435,10 @@ var url=bookingUrl();
 el.classList.remove("hidden");
 el.innerHTML='<div class="cta-eyebrow">セミパーソナルジム XIS</div>'+
 '<h3>無料体験で、<br />一度体を動かしてみませんか</h3>'+
-'<p><span class="nb">最大3名のセミパーソナルで、</span><span class="nb">一人ひとりのメニューを</span><span class="nb">トレーナーが見ます。</span><span class="nb">まずは内容を見るだけでも</span><span class="nb">大丈夫です。</span><span class="nb">気になったタイミングで</span><span class="nb">どうぞ。</span></p>'+
-'<div class="cta-meta"><span>最大3名</span><span>開始10分前から入店OK</span><span>内容を見るだけでもOK</span></div>'+
+'<p><span class="nb">最大3名のセミパーソナルで、</span><span class="nb">一人ひとりのメニューを</span><span class="nb">トレーナーが見ます。</span><span class="nb">まずは内容を見るだけでも</span><span class="nb">どうぞ。</span></p>'+
+'<div class="cta-meta"><span>最大3名</span><span>一人ひとりのメニュー</span></div>'+
 '<div class="cta-link-row"><a class="cta-link book" href="'+escapeHtml(url)+'" target="_blank" rel="noopener noreferrer">無料体験の内容を見る<span class="cta-arrow" aria-hidden="true">›</span></a></div>'+
 '<p class="cta-note">タップすると、無料体験のページが開きます</p>';
-var bu=$("ctaBookingUrl");
-if(bu&&document.activeElement!==bu)bu.value=url;
-}
-function bindCtaUI(){
-$("ctaLinkSave").addEventListener("click",function(){
-var book=$("ctaBookingUrl").value.trim();
-if(book&&!/^https:\/\//.test(book)){
-$("ctaLinkMsg").textContent="URLは https:// から始まる形で入れてください。";return;}
-links.bookingUrl=book.slice(0,300);
-if(saveData(true)){$("ctaLinkMsg").textContent="保存しました。ホーム下部の無料体験ボタンは、無料体験ページへ進みます。";renderCta();toast("リンクを保存しました");}
-else{storageOK=true;$("ctaLinkMsg").textContent="保存容量が足りません。";}
-});
 }
 
 /* ---------- タブ ---------- */
@@ -2472,7 +2498,9 @@ var entry=scaledFood(food,amount||1,meal||defaultMeal());
 rec.foods.push(entry);
 var key=foodKey(food);usage[key]=(usage[key]||0)+1;recentFoods=[key].concat(recentFoods.filter(function(x){return x!==key;})).slice(0,30);
 saveData(true);render();
-if(!silent)toast(entry.meal+"に"+food.name+"を追加（"+entry.kcal+"kcal）");
+if(!silent)toast(entry.meal+"に追加しました（"+entry.kcal+"kcal）","取り消す",function(){
+var i=rec.foods.indexOf(entry);if(i>=0)rec.foods.splice(i,1);
+saveData(true);render();toast("追加を取り消しました");});
 return entry;
 }
 function mealOptions(){return state.night?["勤務前","勤務中","夜勤明け","起床後"]:["朝ごはん","昼ごはん","夜ごはん","間食"];}
@@ -2647,9 +2675,9 @@ ring.style.strokeDasharray=C;
 var pct=Math.min(1,totals.kcal/current.kcal);
 ring.style.strokeDashoffset=C*(1-pct);
 ring.style.stroke=PHASE_COLORS[current.cycleId||goal.id];
-$("ringLabel").textContent=(round10(current.kcal)-round10(totals.kcal))>=0?"あと食べられる目安":"目標を超過";
+$("ringLabel").textContent=(round10(current.kcal)-Math.round(totals.kcal))>=0?"あと食べられる目安":"目標を超過";
 $("heroPhaseName").textContent="今日の目安";
-var dispTarget=round10(current.kcal),dispLogged=round10(totals.kcal),dispRemaining=dispTarget-dispLogged;
+var dispTarget=round10(current.kcal),dispLogged=Math.round(totals.kcal),dispRemaining=dispTarget-dispLogged;
 $("ringKcal").textContent=Math.abs(dispRemaining).toLocaleString("ja-JP");
 $("ringPhase").textContent=goal.short+(goal.sub?"（"+goal.sub+"）":"")+(current.cycleId?"＋"+PHASE_LABELS[current.cycleId]:"");
 $("ringPhase").style.color=PHASE_COLORS[current.cycleId||goal.id];
@@ -2712,8 +2740,11 @@ setTimeout(function(){var t=$("foodSearch");if(t)t.focus();},350);
 Array.prototype.forEach.call(document.querySelectorAll("[data-del-food]"),function(btn){
 btn.addEventListener("click",function(){
 var rec=todayRecord();if(!rec||!rec.foods)return;
-rec.foods.splice(+btn.getAttribute("data-del-food"),1);
-saveData(true);render();toast("削除しました");
+var idx=+btn.getAttribute("data-del-food"),removed=rec.foods[idx];
+rec.foods.splice(idx,1);
+saveData(true);render();toast("削除しました","元に戻す",function(){
+rec.foods.splice(Math.min(idx,rec.foods.length),0,removed);
+saveData(true);render();toast("元に戻しました");});
 });
 });
 
@@ -3897,54 +3928,6 @@ document.body.removeChild(ta);
 if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(text).then(done,fallback);
 else fallback();
 }
-function summaryText(){
-var r=calc(),list=phases(r);
-var goal=list.filter(function(p){return p.id===state.phase;})[0];
-var current=effectivePhase(goal,r);
-var m=pfc(current.kcal,goal.id);
-var lines=["XIS Fit Note｜食事・体重・体調を整える、あなた専用の記録アプリ",
-(state.sex==="female"?"女性":"男性")+"／"+state.age+"歳／"+state.height+"cm／"+state.weight+"kg"+(state.night?"／夜勤あり":""),
-"基礎代謝：約"+fmt(r.bmr)+"kcal","キープできる量（維持カロリー）：約"+fmt(r.tdee)+"kcal"];
-list.forEach(function(p){
-var d=p.kcal-r.tdee;
-var diff=Math.abs(d)<30?"キープできる量と同じくらい":(d<0?"キープできる量より約"+fmt(-d)+"kcal少なめ":"キープできる量より約"+fmt(d)+"kcal多め");
-if(p.id==="cut"&&d<-30)diff+="／"+paceText(-d,"減る");
-if(p.id==="bulk"&&d>30)diff+="／"+paceText(d,"増える")+(state.bulk==="solid"?"／脂肪も増えやすい":"");
-lines.push(p.name+"：約"+fmt(p.kcal)+"kcal（"+fmt(p.range[0])+"〜"+fmt(p.range[1])+"kcal／"+diff+"）");
-});
-lines.push("選択中「"+current.name+"」：約"+fmt(current.kcal)+"kcal"+(current.cycleId?"（目標量へ一時的に"+(current.cycleDelta>0?"+"+fmt(current.cycleDelta):current.cycleDelta<0?"−"+fmt(-current.cycleDelta):"±0")+"kcal）":""));
-lines.push("PFC：タンパク質 約"+Math.round(m.protein)+"g／脂質 約"+Math.round(m.fat)+"g／炭水化物 約"+Math.round(m.carbs)+"g");
-GOAL_IDS.forEach(function(id){var adj=state.adjustments[id]||0;if(adj)lines.push("記録に合わせた調整（"+PHASE_LABELS[id]+"）："+(adj>0?"+":"")+adj+"kcal");});
-lines.push("最初の目安は推定で、記録から調整していきます。");
-var today=todayRecord(),tt=foodTotals(today);
-lines.push("");lines.push(""+formatDate(todayStr())+"／"+current.name+" 目安 約"+fmt(current.kcal)+"kcal");
-lines.push(today?"体重："+today.weight.toFixed(1)+"kg":"体重：未記録");
-if(state.goalWeight)lines.push("目標体重："+state.goalWeight.toFixed(1)+"kg");
-lines.push("水分："+(today&&today.water?today.water:0)+"ml");
-lines.push(tt.count?"食事記録："+tt.kcal+"kcal・P"+tt.protein+"g・F"+tt.fat+"g・C"+tt.carbs+"g":"食事記録：まだありません");
-if(today&&today.foods&&today.foods.length)today.foods.forEach(function(f){lines.push("・"+(f.meal?f.meal+" ":"")+f.name+(f.amount&&f.amount!==1?" ×"+f.amount:"")+" "+f.kcal+"kcal");});
-if(today&&today.photos&&today.photos.length)lines.push("食事写真："+today.photos.length+"枚記録済み");
-var avg7=avgWeight(0,6),avgPrev=avgWeight(7,13);
-var wkSum=weekRecordInfo();lines.push("記録 今週"+wkSum.count+"日／これまで"+wkSum.total+"日");
-if(avg7)lines.push("体重7日平均："+avg7.toFixed(1)+"kg"+(avgPrev?"（前週比 "+((avg7-avgPrev>0?"+":"")+(avg7-avgPrev).toFixed(1))+"kg）":""));
-var earned=badgeData(current,m).filter(function(b){return b.earned;}).map(function(b){return b.label;});
-if(earned.length)lines.push("達成バッジ："+earned.join("・"));
-if(records.length){
-lines.push("");lines.push("");
-records.slice(-14).forEach(function(rec){
-var t=foodTotals(rec);
-lines.push(formatDate(rec.date)+"："+rec.weight.toFixed(1)+"kg／"+PHASE_LABELS[rec.phase]+(rec.cyclePhase?"＋"+PHASE_LABELS[rec.cyclePhase]:"")+
-(t.count?"／食事記録 "+t.kcal+"kcal・P"+t.protein+"g":"")+
-(rec.photos&&rec.photos.length?"／写真"+rec.photos.length+"枚":"")+(rec.meal?"／"+rec.meal:"")+(rec.condition?"／"+rec.condition:""));
-});
-}
-gymSummaryLines().forEach(function(l){lines.push(l);});
-lines.push("この量で合っているか、相談させてください。");
-return lines.join("\n");
-}
-$("copyBtn").addEventListener("click",function(){
-copyText(summaryText(),$("dataMsg"),"コピーしました。メモやLINEに貼り付けて使えます。");
-});
 $("exportBtn").addEventListener("click",function(){
 state.lastExportAt=new Date().toISOString();saveData(true);renderBackupStatus();
 var payload=backupPayload();
@@ -4043,7 +4026,7 @@ $("obNext1").addEventListener("click",function(){obStep(2);});
 $("obBack2").addEventListener("click",function(){obStep(1);});
 $("obNext2").addEventListener("click",function(){obStep(3);});
 $("obBack3").addEventListener("click",function(){obStep(2);});
-$("obDone").addEventListener("click",function(){closeOnboard(true);toast("設定を保存しました。今日から使えます");});
+$("obDone").addEventListener("click",function(){closeOnboard(true);toast("設定を保存しました");});
 $("obSkip").addEventListener("click",function(){closeOnboard(true);});
 $("redoOnboardBtn").addEventListener("click",openOnboard);
 
@@ -4061,7 +4044,6 @@ applyControls();
 bindCycleUI();
 bindVisionUI();
 bindAppearanceUI();
-bindCtaUI();
 $("recordDate").value=todayStr();
 var today=todayRecord();
 if(today)fillRecordForm(today);

@@ -14,13 +14,13 @@
 <meta property="og:title" content="XIS Fit Note｜食事・体重・体調を整える記録アプリ" />
 <meta property="og:description" content="登録なし・無料。今日あと食べられる目安とPFCが、すぐ分かります。" />
 <meta property="og:url" content="https://gym-xis.com/fit-note/" />
-<meta property="og:image" content="https://gym-xis.com/fit-note/assets/ogp.jpg" />
+<meta property="og:image" content="https://gym-xis.com/fit-note/image.jpeg" />
 <meta property="og:image:type" content="image/jpeg" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta property="og:image:alt" content="XIS Fit Note｜食事・体重・体調を整える記録アプリ。登録なし・無料" />
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:image" content="https://gym-xis.com/fit-note/assets/ogp.jpg" />
+<meta name="twitter:image" content="https://gym-xis.com/fit-note/image.jpeg" />
 <title>XIS Fit Note｜食事・体重・体調を整える、あなた専用の記録アプリ</title>
 <style>
 :root{
@@ -1295,6 +1295,12 @@ padding-top:11px;padding-bottom:11px;margin-bottom:10px}
 .ob-next{text-wrap:balance}
 /* 保存表示は素早く畳む */
 .toast{transition:max-height .18s ease,opacity .15s ease,padding .18s ease,margin .18s ease}
+/* 目標ボタンは本文と（○○）を途中で割らず、活動量ボタンと同じ2段にそろえる */
+#obPhaseChips .chip{word-break:keep-all}
+#obPhaseChips .chip-label{display:flex;flex-direction:column;align-items:center;gap:1px;line-height:1.35}
+#obPhaseChips .chip small{margin-left:0;white-space:nowrap}
+.ob-next{word-break:keep-all}
+.ob-next .nb{white-space:nowrap}
 </style>
 </head>
 <body>
@@ -2703,7 +2709,7 @@ b.addEventListener("click",function(){showTab(b.getAttribute("data-goto"));});
 /* ---------- 描画 ---------- */
 function chipsHtml(selectedId,attr){
 return phases(calc()).map(function(p){
-return '<button type="button" class="chip'+(p.rose?" rose":"")+'" '+attr+'="'+p.id+'" aria-pressed="'+(p.id===selectedId)+'">'+p.short+(p.sub?'<small>（'+p.sub+'）</small>':"")+'</button>';
+return '<button type="button" class="chip'+(p.rose?" rose":"")+'" '+attr+'="'+p.id+'" aria-pressed="'+(p.id===selectedId)+'"><span class="chip-label">'+p.short+(p.sub?'<small>（'+p.sub+'）</small>':"")+'</span></button>';
 }).join("");
 }
 function bindChips(containerId,attr,apply){
@@ -4688,9 +4694,11 @@ if(!obTouched.weight)missing.push("体重");
 if(!obTouched.activity)missing.push("活動量");
 if(!obTouched.phase)missing.push("目標");
 b1.disabled=missing.length>0;
-b1.textContent=missing.length
-?missing.join("・")+"を選んでください"
-:(state.sex==="female"?"女性用":"男性用")+"・"+state.age+"歳・"+state.height+"cm・"+state.weight+"kgで目安を見る";
+/* 項目の途中で改行しないよう、項目ごとに割れない塊にして「・」の後でだけ折る */
+var nb=function(s){return '<span class="nb">'+s+'</span>';};
+var parts=missing.length?missing.slice():[state.sex==="female"?"女性用":"男性用",state.age+"歳",state.height+"cm",state.weight+"kg"];
+parts[parts.length-1]+=missing.length?"を選んでください":"で目安を見る";
+b1.innerHTML=parts.map(nb).join("・<wbr>");
 }
 function renderObPhaseChips(){
 $("obPhaseChips").innerHTML=chipsHtml(state.phase,"data-ob-phase");

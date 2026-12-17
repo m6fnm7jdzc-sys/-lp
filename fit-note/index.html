@@ -1110,7 +1110,7 @@ details.fold summary::after{position:absolute;right:18px;top:50%;transform:trans
 .trainer-avatar.partner{right:0;bottom:0;width:48px;height:48px;border:3px solid #fff;box-shadow:0 0 0 1px var(--mint2),0 5px 14px rgba(18,63,46,.14)}
 .trainer-avatar img{width:100%;height:100%;object-fit:cover;display:block}
 /* 顔の中心が円の真ん中に来るよう、写真ごとに位置を補正 */
-.trainer-avatar img.face-noguchi{transform:translateX(4%) translateY(-3.5%) scale(1.1)}
+.trainer-avatar img.face-noguchi{transform:translateX(13.3%) translateY(-13%) scale(1.27)}
 .trainer-avatar img.face-sakurada{transform:translateX(-3.5%) translateY(-1%) scale(1.1)}
 .advice-identity{flex:1;min-width:0}
 .advice-meta{display:flex;align-items:center;justify-content:space-between;gap:8px}
@@ -1646,14 +1646,14 @@ padding-top:11px;padding-bottom:11px;margin-bottom:10px}
 <button type="button" data-night="yes" aria-pressed="false">あり</button>
 </div>
 </div>
-<div class="field"><label>減らすペース</label>
+<div class="field" id="paceField"><label>減らすペース</label>
 <div class="seg c3" id="paceSeg" role="group" aria-label="減らすペース">
 <button type="button" data-pace="200" aria-pressed="false">ゆっくり<small>続けやすさ優先</small></button>
 <button type="button" data-pace="300" aria-pressed="true">標準<small>バランス型</small></button>
 <button type="button" data-pace="500" aria-pressed="false">しっかり<small>体調を見ながら</small></button>
 </div>
+<p class="muted" id="paceExplain" style="margin:7px 0 0"></p>
 </div>
-<p class="muted" id="paceExplain" style="margin:-6px 0 16px"></p>
 <div class="field" id="bulkField"><label>増やすペース</label>
 <div class="seg c2" id="bulkSeg" role="group" aria-label="増やすペース">
 <button type="button" data-bulk="lean" aria-pressed="true">ゆっくり増やす<small>脂肪を増やしすぎない・おすすめ</small></button>
@@ -3497,7 +3497,8 @@ $("bulkExplain").textContent="今の設定では、キープできる量より�
 renderBackupStatus();
 $("bmrValue").textContent=fmt(r.bmr);
 $("tdeeValue").textContent=fmt(r.tdee);
-$("bulkField").classList.remove("hidden");
+$("paceField").classList.toggle("hidden",state.phase!=="cut");
+$("bulkField").classList.toggle("hidden",state.phase!=="bulk");
 $("cycleCard").classList.toggle("hidden",state.sex!=="female");
 $("bulkCard").classList.remove("hidden");
 saveData();
